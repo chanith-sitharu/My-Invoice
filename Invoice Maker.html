@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice Maker - Professional Invoice Generator</title>
+    <title>Universal Invoice Maker - Engineering & Client Invoices</title>
     <style>
         :root {
             --primary: #0f172a;
@@ -12,6 +12,7 @@
             --secondary-hover: #2563eb;
             --accent: #0ea5e9;
             --success: #10b981;
+            --danger: #ef4444;
             --gray-50: #f8fafc;
             --gray-100: #f1f5f9;
             --gray-200: #e2e8f0;
@@ -21,7 +22,7 @@
             --gray-800: #1e293b;
             --text-muted: #64748b;
             --border-color: #e2e8f0;
-            --sidebar-width: 490px;
+            --sidebar-width: 500px;
         }
 
         * {
@@ -76,7 +77,7 @@
         }
 
         .brand-title {
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
             letter-spacing: -0.3px;
         }
@@ -90,16 +91,16 @@
         .topbar-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 7px 14px;
+            padding: 7px 12px;
             border-radius: 6px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 600;
             cursor: pointer;
             border: 1px solid transparent;
@@ -107,8 +108,8 @@
         }
 
         .btn svg {
-            width: 15px;
-            height: 15px;
+            width: 14px;
+            height: 14px;
         }
 
         .btn-primary {
@@ -127,6 +128,7 @@
             background: #10b981;
             color: white;
             border-color: #059669;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
         }
 
         .btn-success:hover {
@@ -160,10 +162,10 @@
             background: #ffffff;
             border-right: 1px solid var(--border-color);
             overflow-y: auto;
-            padding: 24px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 16px;
             box-shadow: 4px 0 15px rgba(0, 0, 0, 0.03);
         }
 
@@ -172,7 +174,7 @@
             flex: 1;
             background: #1e293b;
             overflow-y: auto;
-            padding: 30px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -181,7 +183,7 @@
         .preview-header-bar {
             width: 100%;
             max-width: 900px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -209,7 +211,6 @@
             border-radius: 16px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             overflow: hidden;
-            transition: transform 0.2s;
         }
 
         /* Form Sections */
@@ -217,30 +218,30 @@
             background: var(--gray-50);
             border: 1px solid var(--gray-200);
             border-radius: 10px;
-            padding: 16px;
+            padding: 14px;
             position: relative;
         }
 
         .form-card-title {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--primary);
             text-transform: uppercase;
             letter-spacing: 0.8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
         .form-card-title svg {
-            width: 16px;
-            height: 16px;
+            width: 15px;
+            height: 15px;
             color: var(--secondary);
         }
 
         .form-group {
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .form-group:last-child {
@@ -249,7 +250,7 @@
 
         .form-row {
             display: flex;
-            gap: 12px;
+            gap: 10px;
         }
 
         .form-row .form-group {
@@ -258,10 +259,10 @@
 
         label {
             display: block;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             color: var(--gray-700);
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
 
         input[type="text"],
@@ -270,7 +271,7 @@
         textarea,
         select {
             width: 100%;
-            padding: 8px 10px;
+            padding: 7px 10px;
             border: 1px solid var(--gray-300);
             border-radius: 6px;
             font-size: 13px;
@@ -290,7 +291,7 @@
 
         textarea {
             resize: vertical;
-            min-height: 54px;
+            min-height: 50px;
         }
 
         .filepath-input-wrap {
@@ -318,8 +319,8 @@
             background: #ffffff;
             border: 1px solid var(--gray-200);
             border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 10px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
             position: relative;
             box-shadow: 0 1px 3px rgba(0,0,0,0.02);
             transition: border-color 0.2s;
@@ -333,7 +334,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .item-num {
@@ -371,7 +372,7 @@
             border: 1px dashed var(--secondary);
             color: var(--secondary);
             border-radius: 6px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -384,6 +385,30 @@
         .btn-add-item:hover {
             background: #eff6ff;
             border-style: solid;
+        }
+
+        /* Quick tag suggestion pills */
+        .quick-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .quick-tag {
+            font-size: 10.5px;
+            padding: 2px 7px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .quick-tag:hover {
+            background: #e2e8f0;
+            color: var(--primary);
         }
 
         /* Toast notification */
@@ -414,32 +439,37 @@
             transform: translateY(0);
         }
 
-        /* Preset pills */
-        .template-pills {
+        .client-bar {
             display: flex;
-            gap: 6px;
-            margin-bottom: 12px;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
         }
 
-        .pill {
-            font-size: 11px;
-            padding: 4px 10px;
-            border-radius: 12px;
-            background: var(--gray-100);
+        .client-bar select {
+            flex: 1;
+            font-weight: 600;
+        }
+
+        .btn-small {
+            padding: 6px 10px;
+            font-size: 11.5px;
+            border-radius: 5px;
+            background: #ffffff;
             border: 1px solid var(--gray-300);
-            color: var(--gray-700);
             cursor: pointer;
-            font-weight: 500;
+            font-weight: 600;
+            color: var(--gray-700);
+            white-space: nowrap;
             transition: all 0.15s;
         }
 
-        .pill:hover, .pill.active {
-            background: var(--secondary);
-            color: white;
+        .btn-small:hover {
+            background: var(--gray-100);
             border-color: var(--secondary);
+            color: var(--secondary);
         }
 
-        /* Toggle checkbox */
         .toggle-wrap {
             display: flex;
             align-items: center;
@@ -467,31 +497,27 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
             <div>
-                <div class="brand-title">Invoice Maker</div>
-                <div class="brand-subtitle">US Rubber & Turnout Invoice Generator</div>
+                <div class="brand-title">Universal Invoice Maker</div>
+                <div class="brand-subtitle">Manage Clients, Documents & Save to Any Folder</div>
             </div>
         </div>
 
         <div class="topbar-actions">
-            <button class="btn btn-outline" onclick="loadTemplate('turnout')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                Load Turnout
-            </button>
-            <button class="btn btn-outline" onclick="loadTemplate('usrubber')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                Load US Rubber
+            <button class="btn btn-outline" onclick="createNewInvoice()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                + New Invoice
             </button>
             <button class="btn btn-outline" onclick="copyHTML()">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                 Copy HTML
             </button>
-            <button class="btn btn-primary" onclick="downloadHTML()">
+            <button class="btn btn-outline" onclick="downloadHTML()">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Download HTML
+                Download
             </button>
-            <button class="btn btn-success" onclick="saveDirectly()">
+            <button class="btn btn-success" onclick="saveDirectlyToWorkspace()">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-                Save to File
+                Save File (Direct)
             </button>
         </div>
     </header>
@@ -501,26 +527,42 @@
         <!-- Editor Controls (Left) -->
         <aside class="editor-pane">
 
-            <!-- Presets -->
-            <div class="template-pills">
-                <span class="pill active" id="pill-turnout" onclick="loadTemplate('turnout')">Turnout (Invo_001.html)</span>
-                <span class="pill" id="pill-usrubber" onclick="loadTemplate('usrubber')">US Rubber (Invo_002.html)</span>
-                <span class="pill" id="pill-new" onclick="loadTemplate('blank')">+ Blank Invoice</span>
+            <!-- Client & Invoice Registry (NOT restricted to just two) -->
+            <div class="form-card" style="border-left: 3px solid var(--secondary); background: #f0f7ff;">
+                <div class="form-card-title">
+                    <span>Client & Workspace Registry</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+                
+                <div class="client-bar">
+                    <select id="clientSelector" onchange="onSelectClient(this.value)">
+                        <option value="">-- Choose or Switch Client Profile --</option>
+                    </select>
+                    <button type="button" class="btn-small" onclick="addNewClientPrompt()">+ New Client</button>
+                    <button type="button" class="btn-small" onclick="saveCurrentClient()" title="Save current client details">Save Client</button>
+                </div>
+
+                <div class="client-bar" style="margin-top: 6px; margin-bottom: 0;">
+                    <select id="workspaceInvoiceSelector" onchange="loadExistingInvoice(this.value)">
+                        <option value="">-- Open Existing Invoice from Workspace --</option>
+                    </select>
+                    <button type="button" class="btn-small" onclick="refreshWorkspaceList()" title="Scan folder for all invoices">🔄 Scan</button>
+                </div>
             </div>
 
             <!-- Target Output File Path -->
-            <div class="form-card" style="border-left: 3px solid var(--accent); background: #f0f9ff;">
+            <div class="form-card" style="border-left: 3px solid var(--accent); background: #f8fafc;">
                 <div class="form-card-title">
                     <span>Target Output File Path</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
                 </div>
                 <div class="form-group">
-                    <label>File path where this HTML should be saved:</label>
+                    <label>Path in workspace where this HTML invoice will be saved:</label>
                     <div class="filepath-input-wrap">
                         <span class="filepath-badge">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                         </span>
-                        <input type="text" id="targetFilePath" class="filepath-input" value="Turnout/web/Invo_001.html" oninput="updatePreview()" placeholder="e.g. Turnout/web/Invo_001.html">
+                        <input type="text" id="targetFilePath" class="filepath-input" value="Turnout/web/Invo_001.html" oninput="updatePreview()" placeholder="e.g. MyClient/Invo_001.html">
                     </div>
                 </div>
             </div>
@@ -537,7 +579,7 @@
                         <input type="text" id="invNumber" value="INV-2026-001" oninput="updatePreview()" placeholder="INV-2026-001">
                     </div>
                     <div class="form-group">
-                        <label for="invDate">Invoice Date</label>
+                        <label for="invDate">Invoice Date (YYYY/MM/DD)</label>
                         <input type="text" id="invDate" value="2026/11/15" oninput="updatePreview()" placeholder="YYYY/MM/DD">
                     </div>
                 </div>
@@ -550,16 +592,16 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                 </div>
                 <div class="form-group">
-                    <label for="clientAttention">Attention / Department</label>
-                    <input type="text" id="clientAttention" value="Accounts Payable" oninput="updatePreview()" placeholder="Accounts Payable">
+                    <label for="clientAttention">Attention / Department / Person</label>
+                    <input type="text" id="clientAttention" value="Accounts Payable" oninput="updatePreview()" placeholder="e.g. Accounts Payable or Mr. John">
                 </div>
                 <div class="form-group">
                     <label for="clientName">Client / Company Name</label>
-                    <input type="text" id="clientName" value="Turnout Engineering (Pvt) Ltd" oninput="updatePreview()" placeholder="Company Name">
+                    <input type="text" id="clientName" value="Turnout Engineering (Pvt) Ltd" oninput="onClientNameChange(this.value); updatePreview()" placeholder="Company Name">
                 </div>
                 <div class="form-group">
-                    <label for="clientAddress">Address Lines</label>
-                    <textarea id="clientAddress" oninput="updatePreview()" placeholder="Address lines (one per line)">No. 45, Industrial Zone,
+                    <label for="clientAddress">Address Lines (one per line)</label>
+                    <textarea id="clientAddress" oninput="updatePreview()" placeholder="Address lines">No. 45, Industrial Zone,
 Katunayake</textarea>
                 </div>
             </div>
@@ -567,7 +609,7 @@ Katunayake</textarea>
             <!-- Invoice Line Items / Tags -->
             <div class="form-card">
                 <div class="form-card-title">
-                    <span>Items & Tasks (with File Paths)</span>
+                    <span>Items, Tasks & Tag Files</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
                 </div>
                 
@@ -576,8 +618,8 @@ Katunayake</textarea>
                 </div>
 
                 <button type="button" class="btn-add-item" onclick="addItem()">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                    Add Item / Tag Row
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    + Add New Item / Task Tag
                 </button>
             </div>
 
@@ -657,113 +699,148 @@ Katunayake</textarea>
     </div>
 
     <script>
-        // Default Templates
-        const templates = {
-            turnout: {
-                targetFilePath: 'Turnout/web/Invo_001.html',
-                invNumber: 'INV-2026-001',
-                invDate: '2026/11/15',
-                clientAttention: 'Accounts Payable',
-                clientName: 'Turnout Engineering (Pvt) Ltd',
-                clientAddress: 'No. 45, Industrial Zone,\nKatunayake',
-                senderName: 'S C S Sitharu',
-                senderCredentials: 'Electronics Engineer | NDT University Of Moratuwa',
-                senderPhone: '071 626 6175',
-                senderEmail: 'csitharu@gmail.com',
-                bankName: 'Commercial Bank',
-                bankAccName: 'S C S Sellahewa',
-                bankAccNum: '8024130468',
-                showServicesGrid: true,
-                items: [
-                    {
-                        title: 'Web Interface & SCADA Dashboard Setup',
-                        tag: 'Real-time telemetry, remote actuator control, and user auth',
-                        filePath: 'Turnout/web/Invo_001.html',
-                        hours: '-',
-                        rate: '-',
-                        amount: '35,000.00'
-                    },
-                    {
-                        title: 'PLC Integration & Modbus Communication',
-                        tag: 'RS-485 serial communication with PLC controller and sensors',
-                        filePath: 'Turnout/web/docs/modbus_spec.pdf',
-                        hours: '-',
-                        rate: '-',
-                        amount: '18,500.00'
-                    },
-                    {
-                        title: 'Site Visit & Diagnostic Consultation',
-                        tag: 'Travel and on-site hardware troubleshooting',
-                        filePath: '',
-                        hours: '-',
-                        rate: '-',
-                        amount: '3,500.00'
-                    }
+        // Default Client Database (dynamically extensible)
+        let savedClients = {
+            'Turnout Engineering': {
+                name: 'Turnout Engineering (Pvt) Ltd',
+                attention: 'Accounts Payable',
+                folder: 'Turnout/web',
+                address: 'No. 45, Industrial Zone,\nKatunayake',
+                defaultItems: [
+                    { title: 'Web Interface & SCADA Dashboard Setup', tag: 'Real-time telemetry and control', filePath: 'Turnout/web/Invo_001.html', hours: '-', rate: '-', amount: '35,000.00' },
+                    { title: 'PLC Integration & Modbus Communication', tag: 'RS-485 serial communication with PLC', filePath: 'Turnout/web/docs/modbus_spec.pdf', hours: '-', rate: '-', amount: '18,500.00' }
                 ]
             },
-            usrubber: {
-                targetFilePath: 'USRubber/Invo_002.html',
-                invNumber: 'INV-2026-002',
-                invDate: '2026/11/04',
-                clientAttention: 'Accounts Payable',
-                clientName: 'US Rubber Company',
-                clientAddress: '719/17, Liyanagemulla,\nSeeduwa',
-                senderName: 'S C S Sitharu',
-                senderCredentials: 'Electronics Engineer | NDT University Of Moratuwa',
-                senderPhone: '071 626 6175',
-                senderEmail: 'csitharu@gmail.com',
-                bankName: 'Commercial Bank',
-                bankAccName: 'S C S Sellahewa',
-                bankAccNum: '8024130468',
-                showServicesGrid: true,
-                items: [
-                    {
-                        title: 'Electrical Panel diagnose issue',
-                        tag: '',
-                        filePath: 'USRubber/Invo_002.html',
-                        hours: '-',
-                        rate: '-',
-                        amount: '26,000.00'
-                    },
-                    {
-                        title: 'Transportation Expenses',
-                        tag: 'Site visit travel cost',
-                        filePath: '',
-                        hours: '-',
-                        rate: '-',
-                        amount: '2,800.00'
-                    }
-                ]
-            },
-            blank: {
-                targetFilePath: 'Invoices/Invo_003.html',
-                invNumber: 'INV-2026-003',
-                invDate: new Date().toISOString().slice(0, 10).replace(/-/g, '/'),
-                clientAttention: 'Accounts Payable',
-                clientName: '',
-                clientAddress: '',
-                senderName: 'S C S Sitharu',
-                senderCredentials: 'Electronics Engineer | NDT University Of Moratuwa',
-                senderPhone: '071 626 6175',
-                senderEmail: 'csitharu@gmail.com',
-                bankName: 'Commercial Bank',
-                bankAccName: 'S C S Sellahewa',
-                bankAccNum: '8024130468',
-                showServicesGrid: true,
-                items: [
-                    {
-                        title: '',
-                        tag: '',
-                        filePath: '',
-                        hours: '',
-                        rate: '',
-                        amount: '0.00'
-                    }
+            'US Rubber': {
+                name: 'US Rubber Company',
+                attention: 'Accounts Payable',
+                folder: 'USRubber',
+                address: '719/17, Liyanagemulla,\nSeeduwa',
+                defaultItems: [
+                    { title: 'Electrical Panel diagnose issue', tag: 'Troubleshooting main feeder panel', filePath: 'USRubber/Invo_002.html', hours: '-', rate: '-', amount: '26,000.00' },
+                    { title: 'Transportation Expenses', tag: 'Site visit travel cost', filePath: '', hours: '-', rate: '-', amount: '2,800.00' }
                 ]
             }
         };
 
+        // Load saved clients from localStorage
+        try {
+            const stored = localStorage.getItem('invoice_maker_clients');
+            if (stored) {
+                const parsed = JSON.parse(stored);
+                savedClients = { ...savedClients, ...parsed };
+            }
+        } catch(e) {}
+
         let currentItems = [];
+
+        function populateClientDropdown() {
+            const sel = document.getElementById('clientSelector');
+            sel.innerHTML = '<option value="">-- Choose or Switch Client Profile --</option>';
+            Object.keys(savedClients).forEach(key => {
+                const opt = document.createElement('option');
+                opt.value = key;
+                opt.textContent = '🏢 ' + key + ' (' + (savedClients[key].name || key) + ')';
+                sel.appendChild(opt);
+            });
+        }
+
+        function onSelectClient(key) {
+            if (!key || !savedClients[key]) return;
+            const c = savedClients[key];
+            document.getElementById('clientName').value = c.name || key;
+            document.getElementById('clientAttention').value = c.attention || 'Accounts Payable';
+            document.getElementById('clientAddress').value = c.address || '';
+            
+            // Auto suggest target file path
+            const folder = c.folder || key.replace(/\s+/g, '');
+            const invNum = document.getElementById('invNumber').value || 'INV-2026-001';
+            const cleanNum = invNum.replace(/[^0-9]/g, '').slice(-3) || '001';
+            document.getElementById('targetFilePath').value = `${folder}/Invo_${cleanNum}.html`;
+
+            if (c.defaultItems && c.defaultItems.length) {
+                currentItems = JSON.parse(JSON.stringify(c.defaultItems));
+            }
+            renderItemsInputs();
+            updatePreview();
+            showToast('Loaded client profile: ' + key);
+        }
+
+        function addNewClientPrompt() {
+            const name = prompt('Enter New Client / Company Name:');
+            if (!name || !name.trim()) return;
+            const cleanName = name.trim();
+            const folder = prompt('Enter Folder Name (e.g. ' + cleanName.replace(/\s+/g, '') + ' or ' + cleanName.replace(/\s+/g, '') + '/web):', cleanName.replace(/\s+/g, ''));
+            
+            savedClients[cleanName] = {
+                name: cleanName,
+                attention: 'Accounts Payable',
+                folder: folder || cleanName.replace(/\s+/g, ''),
+                address: '',
+                defaultItems: [
+                    { title: 'Engineering Technical Service', tag: '', filePath: '', hours: '-', rate: '-', amount: '0.00' }
+                ]
+            };
+            try {
+                localStorage.setItem('invoice_maker_clients', JSON.stringify(savedClients));
+            } catch(e) {}
+            populateClientDropdown();
+            document.getElementById('clientSelector').value = cleanName;
+            onSelectClient(cleanName);
+        }
+
+        function saveCurrentClient() {
+            const name = document.getElementById('clientName').value.trim();
+            if (!name) {
+                alert('Please enter a Client Name first.');
+                return;
+            }
+            const pathParts = document.getElementById('targetFilePath').value.trim().split(/[/\\]/);
+            const folder = pathParts.length > 1 ? pathParts.slice(0, -1).join('/') : name.replace(/\s+/g, '');
+
+            savedClients[name] = {
+                name: name,
+                attention: document.getElementById('clientAttention').value.trim(),
+                folder: folder,
+                address: document.getElementById('clientAddress').value.trim(),
+                defaultItems: JSON.parse(JSON.stringify(currentItems))
+            };
+            try {
+                localStorage.setItem('invoice_maker_clients', JSON.stringify(savedClients));
+            } catch(e) {}
+            populateClientDropdown();
+            document.getElementById('clientSelector').value = name;
+            showToast('Saved client profile: ' + name);
+        }
+
+        function onClientNameChange(val) {
+            // When client name changes, dynamically adapt target path if it matches default pattern
+            const target = document.getElementById('targetFilePath');
+            const clean = val.replace(/[^a-zA-Z0-9]/g, '');
+            if (clean && target.value.includes('/Invo_')) {
+                const invPart = target.value.split('/Invo_')[1];
+                target.value = clean + '/Invo_' + invPart;
+            }
+        }
+
+        function createNewInvoice() {
+            const nextNum = prompt('Enter Invoice Number:', 'INV-2026-003');
+            if (!nextNum) return;
+            document.getElementById('invNumber').value = nextNum;
+            document.getElementById('invDate').value = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
+            
+            const cleanNum = nextNum.replace(/[^0-9]/g, '').slice(-3) || '001';
+            const currPath = document.getElementById('targetFilePath').value;
+            const folder = currPath.includes('/') ? currPath.substring(0, currPath.lastIndexOf('/')) : 'Invoices';
+            document.getElementById('targetFilePath').value = `${folder}/Invo_${cleanNum}.html`;
+
+            currentItems = [
+                { title: '', tag: '', filePath: '', hours: '-', rate: '-', amount: '0.00' }
+            ];
+            renderItemsInputs();
+            updatePreview();
+            showToast('Created new invoice ' + nextNum);
+        }
 
         function renderItemsInputs() {
             const container = document.getElementById('itemsContainer');
@@ -782,20 +859,28 @@ Katunayake</textarea>
                         ` : ''}
                     </div>
                     <div class="form-group">
-                        <label>Task / Item Title</label>
-                        <input type="text" value="${escapeHtml(item.title)}" oninput="updateItem(${index}, 'title', this.value)" placeholder="e.g. Electrical Panel Diagnose">
+                        <label>Task / Item Description</label>
+                        <input type="text" value="${escapeHtml(item.title)}" oninput="updateItem(${index}, 'title', this.value)" placeholder="e.g. Electrical Panel Diagnose, PLC Programming">
+                        <div class="quick-tags">
+                            <span class="quick-tag" onclick="setQuickTag(${index}, 'Diagnosing & Troubleshooting')">+ Diagnosing</span>
+                            <span class="quick-tag" onclick="setQuickTag(${index}, 'PLC & Automation')">+ PLC</span>
+                            <span class="quick-tag" onclick="setQuickTag(${index}, 'SCADA / Web Interface')">+ SCADA</span>
+                            <span class="quick-tag" onclick="setQuickTag(${index}, 'Site Visit & Consultation')">+ Site Visit</span>
+                            <span class="quick-tag" onclick="setQuickTag(${index}, 'PCB Repair & Soldering')">+ PCB Repair</span>
+                            <span class="quick-tag" onclick="setQuickTag(${index}, 'Transportation Expenses')">+ Travel</span>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label>Tag / Subtitle Note</label>
-                        <input type="text" value="${escapeHtml(item.tag || '')}" oninput="updateItem(${index}, 'tag', this.value)" placeholder="e.g. Site visit travel cost">
+                        <input type="text" value="${escapeHtml(item.tag || '')}" oninput="updateItem(${index}, 'tag', this.value)" placeholder="e.g. Site visit travel cost, firmware v2 update">
                     </div>
                     <div class="form-group">
-                        <label>File Path for this Tag / Item (Optional)</label>
+                        <label>File Path for this Tag / Item (Optional Reference)</label>
                         <div class="filepath-input-wrap">
                             <span class="filepath-badge">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
                             </span>
-                            <input type="text" class="filepath-input" value="${escapeHtml(item.filePath || '')}" oninput="updateItem(${index}, 'filePath', this.value)" placeholder="e.g. Turnout/web/reports/log.pdf">
+                            <input type="text" class="filepath-input" value="${escapeHtml(item.filePath || '')}" oninput="updateItem(${index}, 'filePath', this.value)" placeholder="e.g. Turnout/web/reports/diag.pdf or docs/schematics.pdf">
                         </div>
                     </div>
                     <div class="form-row">
@@ -815,6 +900,18 @@ Katunayake</textarea>
                 `;
                 container.appendChild(card);
             });
+        }
+
+        function setQuickTag(index, tagText) {
+            if (!currentItems[index].title) {
+                currentItems[index].title = tagText;
+            } else if (!currentItems[index].tag) {
+                currentItems[index].tag = tagText;
+            } else {
+                currentItems[index].tag += ' - ' + tagText;
+            }
+            renderItemsInputs();
+            updatePreview();
         }
 
         function addItem() {
@@ -872,35 +969,6 @@ Katunayake</textarea>
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
-        }
-
-        function loadTemplate(key) {
-            document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-            const pill = document.getElementById('pill-' + key);
-            if (pill) pill.classList.add('active');
-
-            const tpl = templates[key];
-            if (!tpl) return;
-
-            document.getElementById('targetFilePath').value = tpl.targetFilePath;
-            document.getElementById('invNumber').value = tpl.invNumber;
-            document.getElementById('invDate').value = tpl.invDate;
-            document.getElementById('clientAttention').value = tpl.clientAttention;
-            document.getElementById('clientName').value = tpl.clientName;
-            document.getElementById('clientAddress').value = tpl.clientAddress;
-            document.getElementById('senderName').value = tpl.senderName;
-            document.getElementById('senderCredentials').value = tpl.senderCredentials;
-            document.getElementById('senderPhone').value = tpl.senderPhone;
-            document.getElementById('senderEmail').value = tpl.senderEmail;
-            document.getElementById('bankName').value = tpl.bankName;
-            document.getElementById('bankAccName').value = tpl.bankAccName;
-            document.getElementById('bankAccNum').value = tpl.bankAccNum;
-            document.getElementById('showServicesGrid').checked = tpl.showServicesGrid;
-
-            currentItems = JSON.parse(JSON.stringify(tpl.items));
-            renderItemsInputs();
-            updatePreview();
-            showToast('Loaded ' + (key === 'usrubber' ? 'US Rubber' : key === 'turnout' ? 'Turnout' : 'Blank') + ' template');
         }
 
         function getFormData() {
@@ -1295,7 +1363,7 @@ Katunayake</textarea>
 <body>
     <div class="controls-container">
         <button class="btn-action" onclick="window.print()">
-            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 0 02-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
             Print / Save PDF
         </button>
     </div>
@@ -1391,12 +1459,8 @@ Katunayake</textarea>
             const data = getFormData();
             document.getElementById('previewFilePathLabel').textContent = data.targetFilePath || 'No path specified';
             
-            const html = generateStandaloneHTML(data);
-            
-            // Extract the invoice content to render inside preview container
             const container = document.getElementById('previewContainer');
             
-            // Render iframe-like isolated content or direct DOM
             container.innerHTML = `
                 <div class="invoice-header-bg">
                     <div class="header-left">
@@ -1526,6 +1590,60 @@ Katunayake</textarea>
             `;
         }
 
+        // Direct Save to Workspace using local server API
+        async function saveDirectlyToWorkspace() {
+            const data = getFormData();
+            const html = generateStandaloneHTML(data);
+            const targetPath = data.targetFilePath;
+
+            if (!targetPath) {
+                alert('Please enter a target file path.');
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/save-invoice', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        path: targetPath,
+                        content: html
+                    })
+                });
+
+                if (res.ok) {
+                    const result = await res.json();
+                    showToast('Saved directly to: ' + targetPath);
+                    refreshWorkspaceList();
+                    return;
+                }
+            } catch (err) {
+                console.warn('Local API save failed, attempting browser save:', err);
+            }
+
+            // Fallback to File System Access API
+            if ('showSaveFilePicker' in window) {
+                try {
+                    const parts = targetPath.split(/[/\\]/);
+                    const filename = parts[parts.length - 1] || 'Invoice.html';
+                    const handle = await window.showSaveFilePicker({
+                        suggestedName: filename,
+                        types: [{ description: 'HTML File', accept: { 'text/html': ['.html'] } }]
+                    });
+                    const writable = await handle.createWritable();
+                    await writable.write(html);
+                    await writable.close();
+                    showToast('Saved file to: ' + filename);
+                    return;
+                } catch (e) {
+                    if (e.name === 'AbortError') return;
+                }
+            }
+
+            // Fallback to download
+            downloadHTML();
+        }
+
         // Copy Raw HTML to clipboard
         async function copyHTML() {
             const data = getFormData();
@@ -1534,7 +1652,6 @@ Katunayake</textarea>
                 await navigator.clipboard.writeText(html);
                 showToast('Copied standalone invoice HTML to clipboard!');
             } catch (e) {
-                // Fallback for clipboard
                 const ta = document.createElement('textarea');
                 ta.value = html;
                 document.body.appendChild(ta);
@@ -1569,39 +1686,102 @@ Katunayake</textarea>
             showToast('Downloaded ' + filename);
         }
 
-        // Direct File Save using File System Access API
-        async function saveDirectly() {
-            const data = getFormData();
-            const html = generateStandaloneHTML(data);
-
-            let filename = 'Invoice.html';
-            if (data.targetFilePath) {
-                const parts = data.targetFilePath.split(/[/\\]/);
-                filename = parts[parts.length - 1] || 'Invoice.html';
-                if (!filename.endsWith('.html')) filename += '.html';
-            }
-
-            if ('showSaveFilePicker' in window) {
-                try {
-                    const handle = await window.showSaveFilePicker({
-                        suggestedName: filename,
-                        types: [{
-                            description: 'HTML File',
-                            accept: { 'text/html': ['.html'] }
-                        }]
+        // Scan Workspace for all Invoices
+        async function refreshWorkspaceList() {
+            const sel = document.getElementById('workspaceInvoiceSelector');
+            sel.innerHTML = '<option value="">-- Open Existing Invoice from Workspace --</option>';
+            try {
+                const res = await fetch('/api/list-invoices');
+                if (res.ok) {
+                    const invoices = await res.json();
+                    invoices.forEach(inv => {
+                        const opt = document.createElement('option');
+                        opt.value = inv.path;
+                        opt.textContent = `📄 ${inv.invoiceNumber || inv.filename} (${inv.client}) - ${inv.path}`;
+                        sel.appendChild(opt);
                     });
-                    const writable = await handle.createWritable();
-                    await writable.write(html);
-                    await writable.close();
-                    showToast('Saved file successfully!');
-                    return;
-                } catch (err) {
-                    if (err.name === 'AbortError') return;
-                    console.warn('File picker error:', err);
+                    showToast(`Found ${invoices.length} invoices in workspace`);
                 }
+            } catch(e) {
+                console.warn('Could not scan workspace:', e);
             }
-            // Fallback to standard download
-            downloadHTML();
+        }
+
+        // Load an existing invoice from workspace
+        async function loadExistingInvoice(relPath) {
+            if (!relPath) return;
+            try {
+                const res = await fetch(`/api/read-invoice?path=${encodeURIComponent(relPath)}`);
+                if (!res.ok) return;
+                const html = await res.text();
+
+                // Parse invoice values out of the HTML document
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+
+                const invNumElem = doc.querySelector('.invoice-meta div:nth-child(1)');
+                const dateElem = doc.querySelector('.invoice-meta div:nth-child(2)');
+                const clientElem = doc.querySelector('.info-section:nth-child(1) .info-content');
+
+                if (invNumElem) {
+                    const numText = invNumElem.innerText.replace('Invoice Number:', '').trim();
+                    document.getElementById('invNumber').value = numText;
+                }
+                if (dateElem) {
+                    const dateText = dateElem.innerText.replace('Date:', '').trim();
+                    document.getElementById('invDate').value = dateText;
+                }
+                if (clientElem) {
+                    const lines = clientElem.innerText.split('\n').map(l => l.trim()).filter(Boolean);
+                    if (lines.length > 0) document.getElementById('clientAttention').value = lines[0];
+                    if (lines.length > 1) document.getElementById('clientName').value = lines[1];
+                    if (lines.length > 2) document.getElementById('clientAddress').value = lines.slice(2).join('\n');
+                }
+
+                document.getElementById('targetFilePath').value = relPath;
+
+                // Parse items from table rows
+                const rows = doc.querySelectorAll('table tbody tr:not(.total-row)');
+                const parsedItems = [];
+                rows.forEach(r => {
+                    const descTd = r.querySelector('td:nth-child(1)');
+                    const hoursTd = r.querySelector('td:nth-child(2)');
+                    const rateTd = r.querySelector('td:nth-child(3)');
+                    const amountTd = r.querySelector('td:nth-child(4)');
+
+                    let title = '';
+                    let tag = '';
+                    let filePath = '';
+
+                    if (descTd) {
+                        const strong = descTd.querySelector('strong');
+                        if (strong) title = strong.innerText.trim();
+                        const tagSpan = descTd.querySelector('span[style*="font-size: 13px"]');
+                        if (tagSpan) tag = tagSpan.innerText.trim();
+                        const fileLink = descTd.querySelector('a');
+                        if (fileLink) filePath = fileLink.innerText.trim();
+                    }
+
+                    parsedItems.push({
+                        title: title || descTd.innerText.trim(),
+                        tag: tag,
+                        filePath: filePath,
+                        hours: hoursTd ? hoursTd.innerText.trim() : '-',
+                        rate: rateTd ? rateTd.innerText.trim() : '-',
+                        amount: amountTd ? amountTd.innerText.trim() : '0.00'
+                    });
+                });
+
+                if (parsedItems.length) {
+                    currentItems = parsedItems;
+                }
+
+                renderItemsInputs();
+                updatePreview();
+                showToast('Loaded invoice: ' + relPath);
+            } catch (e) {
+                console.error('Failed to load invoice:', e);
+            }
         }
 
         function showToast(msg) {
@@ -1615,7 +1795,10 @@ Katunayake</textarea>
 
         // Initialize on load
         window.addEventListener('DOMContentLoaded', () => {
-            loadTemplate('turnout');
+            populateClientDropdown();
+            // Default to Turnout as initial client
+            onSelectClient('Turnout Engineering');
+            refreshWorkspaceList();
         });
     </script>
 </body>
