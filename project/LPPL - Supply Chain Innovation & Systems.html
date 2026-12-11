@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECHNICAL QUOTATION — SITH PRODUCTION | Warehouse Wireless Network</title>
+
+  <!-- Typography: Inter (UI/Prose) + JetBrains Mono (IDs, Specs, Financials) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: '#0F172A',
+            muted: '#475569',
+            subtle: '#64748B',
+            cobalt: '#1D4ED8',
+            hairline: '#E2E8F0',
+            desk: '#F1F5F9',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-desk: #F1F5F9;
+      --bg-sheet: #FFFFFF;
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --accent-cobalt: #1D4ED8;
+      --border-hairline: #E2E8F0;
+      --border-strong: #CBD5E1;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-desk);
+      color: var(--ink-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Inline editable fields: subtle affordance on screen, invisible on print */
+    [data-editable] {
+      outline: none;
+      border-bottom: 1px dashed rgba(29, 78, 216, 0.35);
+      border-radius: 2px;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    [data-editable]:hover {
+      background-color: rgba(29, 78, 216, 0.05);
+      border-bottom-color: var(--accent-cobalt);
+    }
+
+    [data-editable]:focus {
+      background-color: rgba(29, 78, 216, 0.09);
+      border-bottom: 1.5px solid var(--accent-cobalt);
+    }
+
+    /* Forced Desktop View for mobile clients */
+    body.desktop-view-forced {
+      min-width: 960px;
+      overflow-x: auto;
+    }
+
+    body.desktop-view-forced .quote-sheet,
+    body.desktop-view-forced .toolbar-shell {
+      width: 920px !important;
+      max-width: 920px !important;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Selected option card state */
+    .option-card {
+      border: 1px solid var(--border-hairline);
+      background-color: #FFFFFF;
+      transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .option-card[data-selected="true"] {
+      border-color: var(--accent-cobalt);
+      box-shadow: inset 0 0 0 1px var(--accent-cobalt);
+      background-color: #F8FAFF;
+    }
+
+    /* Selected option section highlight */
+    .option-block[data-selected="true"] {
+      border-color: var(--accent-cobalt);
+      box-shadow: 0 0 0 1px rgba(29, 78, 216, 0.14);
+    }
+
+    /* Radio indicator */
+    .radio-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      border: 1.5px solid #94A3B8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: #FFFFFF;
+    }
+
+    [data-selected="true"] .radio-dot {
+      border-color: var(--accent-cobalt);
+      background-color: var(--accent-cobalt);
+    }
+
+    [data-selected="true"] .radio-dot::after {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+    }
+
+    /* Clean Print Styles */
+    @page {
+      size: A4;
+      margin: 10mm 12mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background-color: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-width: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .quote-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+
+      [data-editable] {
+        border-bottom: none !important;
+        background: transparent !important;
+      }
+
+      .option-card,
+      .option-block {
+        box-shadow: none !important;
+      }
+
+      .avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      table {
+        font-size: 10px !important;
+      }
+
+      th, td {
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+      }
+    }
+  </style>
+</head>
+<body class="py-4 px-2.5 sm:px-6 md:py-8">
+
+  <!-- STICKY UTILITY TOOLBAR (Hidden in Print) -->
+  <nav class="no-print toolbar-shell sticky top-3 z-40 max-w-[920px] mx-auto mb-5" aria-label="Quotation Controls">
+    <div class="bg-white/95 backdrop-blur border border-hairline rounded-xl px-3 py-2.5 sm:px-4 flex flex-wrap items-center justify-between gap-2.5 shadow-sm">
+      <!-- Left: View Mode Toggle & Active Selection Pill -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex items-center bg-desk p-0.5 rounded-lg border border-hairline" role="group" aria-label="View filter">
+          <button type="button" data-view-mode="all" class="view-mode-btn text-xs font-semibold px-2.5 py-1.5 rounded-md bg-white text-ink border border-hairline transition">
+            All 3 Options
+          </button>
+          <button type="button" data-view-mode="selected" class="view-mode-btn text-xs font-medium px-2.5 py-1.5 rounded-md text-muted hover:text-ink border border-transparent transition">
+            Selected Option Only
+          </button>
+        </div>
+
+        <div class="inline-flex items-center gap-1.5 text-[11px] font-mono text-cobalt bg-blue-50 border border-blue-200 px-2.5 py-1.5 rounded-lg tabular-nums">
+          <span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>
+          <span id="toolbarSelectedLabel">Selected: Option 1 — LKR 263,000.00</span>
+        </div>
+      </div>
+
+      <!-- Right: Primary Email CTA + Utility Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button type="button" id="btnDesktopView" class="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink bg-white hover:bg-slate-50 border border-hairline px-2.5 py-1.5 rounded-lg transition" title="Toggle 920px Desktop Layout">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span id="desktopViewLabel">Desktop View</span>
+        </button>
+
+        <button type="button" id="btnResetDraft" class="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink bg-white hover:bg-slate-50 border border-hairline px-2.5 py-1.5 rounded-lg transition" title="Restore default values">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span class="hidden sm:inline">Reset Draft</span>
+        </button>
+
+        <button type="button" id="btnConfirmWhatsApp" class="inline-flex items-center gap-1.5 text-xs font-medium text-ink bg-white hover:bg-slate-50 border border-slate-300 px-2.5 py-1.5 rounded-lg transition" title="Confirm selected option via WhatsApp">
+          <svg class="w-3.5 h-3.5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>WhatsApp</span>
+        </button>
+
+        <button type="button" data-action="confirm-email" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-cobalt hover:bg-blue-800 px-3.5 py-1.5 rounded-lg transition shadow-xs">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>Confirm &amp; Email Selected Option</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN DOCUMENT SHEET -->
+  <main class="quote-sheet max-w-[920px] mx-auto bg-white border border-hairline rounded-xl overflow-hidden shadow-sm">
+
+    <!-- 1. ARCHITECTURAL HEADER -->
+    <header class="px-6 py-7 sm:px-9 border-b border-hairline bg-white">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+        <!-- Brand & Engineer Identity -->
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-6 bg-cobalt rounded-xs inline-block"></span>
+            <span class="text-lg sm:text-xl font-bold tracking-tight text-ink">SITH PRODUCTION</span>
+          </div>
+          <p class="text-xs font-medium text-subtle uppercase tracking-wider mt-1">
+            Industrial Electronics &amp; Engineering Solutions
+          </p>
+          <div class="mt-3.5">
+            <div class="text-sm font-semibold text-ink">S C Sitharu</div>
+            <div class="text-xs text-muted mt-0.5">Electronics Engineer | NDT, University of Moratuwa</div>
+          </div>
+        </div>
+
+        <!-- Document Label & Metadata -->
+        <div class="md:text-right">
+          <div class="inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-cobalt bg-blue-50 border border-blue-200 px-2.5 py-1 rounded">
+            TECHNICAL QUOTATION
+          </div>
+          <dl class="mt-3.5 grid grid-cols-2 md:grid-cols-[auto_auto] gap-x-5 gap-y-1.5 text-xs md:justify-end">
+            <dt class="text-subtle font-medium">Quotation No.</dt>
+            <dd class="font-mono font-semibold text-ink tabular-nums">
+              <span id="fieldQuoteNo" data-editable="quoteNo" contenteditable="true">SP-QT-2026-041</span>
+            </dd>
+            <dt class="text-subtle font-medium">Date</dt>
+            <dd class="font-mono text-ink tabular-nums">
+              <span id="fieldDate" data-editable="quoteDate" contenteditable="true">11 December 2026</span>
+            </dd>
+            <dt class="text-subtle font-medium">Valid Until</dt>
+            <dd class="font-mono text-ink tabular-nums">
+              <span id="fieldValidUntil" data-editable="validUntil" contenteditable="true">25 December 2026</span>
+            </dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Clickable Contact Metadata Strip -->
+      <div class="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
+        <a href="tel:+94716266175" class="inline-flex items-center gap-1.5 hover:text-cobalt transition">
+          <svg class="w-3.5 h-3.5 text-subtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span class="font-mono">071 626 6175</span>
+        </a>
+
+        <a href="https://wa.me/94716266175" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-cobalt transition">
+          <svg class="w-3.5 h-3.5 text-subtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>WhatsApp: <span class="font-mono">+94 71 626 6175</span></span>
+        </a>
+
+        <a href="mailto:sitharuc@gmail.com" class="inline-flex items-center gap-1.5 hover:text-cobalt transition">
+          <svg class="w-3.5 h-3.5 text-subtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>sitharuc@gmail.com</span>
+        </a>
+
+        <a href="https://sithproduction.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-cobalt transition">
+          <svg class="w-3.5 h-3.5 text-subtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>sithproduction.com</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. CLIENT & PROJECT METADATA BAND -->
+    <section class="px-6 py-5 sm:px-9 bg-slate-50/70 border-b border-hairline">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+        <div class="space-y-1.5">
+          <div class="text-[10.5px] font-semibold uppercase tracking-widest text-subtle">Prepared For</div>
+          <div class="text-sm font-semibold text-ink">
+            <span id="fieldClientName" data-editable="clientName" contenteditable="true">LPPL - Supply Chain Innovation &amp; Systems</span>
+          </div>
+          <div class="text-muted">
+            <span class="text-subtle">Attention:</span>
+            <span id="fieldAttention" data-editable="attention" contenteditable="true">Executive</span>
+          </div>
+          <div class="text-muted flex items-center gap-1.5 flex-wrap">
+            <span class="text-subtle">Email:</span>
+            <span id="fieldClientEmail" data-editable="clientEmail" contenteditable="true" class="font-mono text-[11.5px] text-ink">hasinduc@efl.global</span>
+            <a id="linkClientEmail" href="mailto:hasinduc@efl.global" title="Send email to client" class="no-print inline-flex items-center text-cobalt hover:text-blue-800 transition" aria-label="Email client">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </a>
+          </div>
+          <div class="text-muted">
+            <span class="text-subtle">Address:</span>
+            <span id="fieldSiteLocation" data-editable="siteLocation" contenteditable="true">390 Avissawella Rd, Colombo</span>
+          </div>
+        </div>
+
+        <div class="space-y-1.5 md:border-l md:border-hairline md:pl-6">
+          <div class="text-[10.5px] font-semibold uppercase tracking-widest text-subtle">Project Scope</div>
+          <div class="text-sm font-semibold text-ink">
+            <span id="fieldProjectTitle" data-editable="projectTitle" contenteditable="true">Warehouse Wireless Network Deployment (3× IP65 Wall-Mounted APs &amp; PoE Switching)</span>
+          </div>
+          <div class="text-muted">
+            <span class="text-subtle">Cabling Method:</span>
+            <span id="fieldReference" data-editable="reference" contenteditable="true">305 m Full Copper Cat6 (Direct Wall-Clipped, No PVC Casing, No UPS, No Rack)</span>
+          </div>
+          <div class="text-[11px] text-subtle pt-0.5 no-print">
+            Select your preferred turnkey option below and click <strong class="text-ink">Confirm &amp; Email Selected Option</strong> to send your approval directly to <span class="font-mono text-ink">sitharuc@gmail.com</span>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCUMENT BODY -->
+    <div class="px-6 py-7 sm:px-9 space-y-8">
+
+      <!-- 3. INTERACTIVE 3-OPTION COMPARISON SELECTOR CARDS -->
+      <section class="avoid-break">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <h2 class="text-[11px] font-semibold uppercase tracking-[0.12em] text-subtle">Executive Option Comparison</h2>
+          <span class="text-[11px] text-subtle no-print">Click any card to select that option for email confirmation</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="comparisonGrid">
+          <!-- Option 1 Card -->
+          <div class="option-card rounded-lg p-4 cursor-pointer flex flex-col justify-between" data-card-opt="opt1" data-selected="true" role="button" tabindex="0">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="radio-dot no-print" aria-hidden="true"></span>
+                  <span class="font-mono text-[11px] font-semibold text-ink">OPTION 01</span>
+                </div>
+                <span data-card-badge="opt1" class="text-[10px] font-semibold uppercase tracking-wider text-cobalt bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">
+                  Selected
+                </span>
+              </div>
+              <h3 class="text-sm font-semibold text-ink leading-snug">Cudy Wi-Fi 6 High-Capacity Package</h3>
+              <div class="text-[10.5px] font-medium text-cobalt mt-0.5">Recommended — High Client Density &amp; Throughput</div>
+              <div id="cardPrice-opt1" class="font-mono text-lg font-bold text-ink tabular-nums mt-2.5">LKR 263,000.00</div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-hairline text-[11px] text-muted space-y-1">
+              <div><span class="font-medium text-ink">Open:</span> <span class="font-mono">10,000–13,500 sq.ft</span></div>
+              <div><span class="font-medium text-ink">Heavy Racking:</span> <span class="font-mono">6,500–7,500 sq.ft</span></div>
+            </div>
+          </div>
+
+          <!-- Option 2 Card -->
+          <div class="option-card rounded-lg p-4 cursor-pointer flex flex-col justify-between" data-card-opt="opt2" data-selected="false" role="button" tabindex="0">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="radio-dot no-print" aria-hidden="true"></span>
+                  <span class="font-mono text-[11px] font-semibold text-ink">OPTION 02</span>
+                </div>
+                <span data-card-badge="opt2" class="text-[10px] font-medium uppercase tracking-wider text-muted bg-slate-100 border border-hairline px-2 py-0.5 rounded">
+                  Best for Scanners
+                </span>
+              </div>
+              <h3 class="text-sm font-semibold text-ink leading-snug">TP-Link Omada Warehouse Package</h3>
+              <div class="text-[10.5px] font-medium text-subtle mt-0.5">Best for Handheld Barcode Scanners &amp; Roaming</div>
+              <div id="cardPrice-opt2" class="font-mono text-lg font-bold text-ink tabular-nums mt-2.5">LKR 253,000.00</div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-hairline text-[11px] text-muted space-y-1">
+              <div><span class="font-medium text-ink">Open:</span> <span class="font-mono">9,000–12,000 sq.ft</span></div>
+              <div><span class="font-medium text-ink">Heavy Racking:</span> <span class="font-mono">6,000–7,000 sq.ft</span></div>
+            </div>
+          </div>
+
+          <!-- Option 3 Card -->
+          <div class="option-card rounded-lg p-4 cursor-pointer flex flex-col justify-between" data-card-opt="opt3" data-selected="false" role="button" tabindex="0">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="radio-dot no-print" aria-hidden="true"></span>
+                  <span class="font-mono text-[11px] font-semibold text-ink">OPTION 03</span>
+                </div>
+                <span data-card-badge="opt3" class="text-[10px] font-medium uppercase tracking-wider text-muted bg-slate-100 border border-hairline px-2 py-0.5 rounded">
+                  Cost-Effective IP65
+                </span>
+              </div>
+              <h3 class="text-sm font-semibold text-ink leading-snug">Cudy Budget Warehouse Package</h3>
+              <div class="text-[10.5px] font-medium text-subtle mt-0.5">Cost-Effective AC1200 IP65 Coverage</div>
+              <div id="cardPrice-opt3" class="font-mono text-lg font-bold text-ink tabular-nums mt-2.5">LKR 230,000.00</div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-hairline text-[11px] text-muted space-y-1">
+              <div><span class="font-medium text-ink">Open:</span> <span class="font-mono">7,500–10,500 sq.ft</span></div>
+              <div><span class="font-medium text-ink">Heavy Racking:</span> <span class="font-mono">5,500–6,500 sq.ft</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 4A. OPTION 1 TABLE (STRICTLY 5 COLUMNS)                   -->
+      <!-- ========================================================= -->
+      <section id="section-opt1" data-selected="true" class="option-block avoid-break border border-hairline rounded-lg overflow-hidden">
+        <div class="bg-slate-50 px-4 py-3.5 sm:px-5 border-b border-hairline flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] font-bold text-cobalt">OPTION 01</span>
+              <span class="text-slate-300">/</span>
+              <h3 class="text-sm font-semibold text-ink">Cudy Wi-Fi 6 High-Capacity Package</h3>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-cobalt bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">
+                Recommended — High Client Density &amp; Throughput
+              </span>
+            </div>
+            <p class="text-[11.5px] text-muted mt-0.5">
+              Total Coverage: <span class="font-mono text-ink">10,000–13,500 sq.ft</span> (Open) / <span class="font-mono text-ink">6,500–7,500 sq.ft</span> (Heavy Racks)
+            </p>
+          </div>
+          <button type="button" data-select-btn="opt1" class="no-print inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-md border border-cobalt bg-cobalt text-white transition">
+            <span class="w-2 h-2 rounded-full bg-white"></span>
+            <span>Option 1 Selected</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-hairline bg-white text-[10.5px] uppercase tracking-wider text-subtle">
+                <th class="py-2.5 px-3 font-semibold w-10 text-center">#</th>
+                <th class="py-2.5 px-3 font-semibold">Item &amp; Technical Specification</th>
+                <th class="py-2.5 px-3 font-semibold w-52">Per AP Covered Area</th>
+                <th class="py-2.5 px-3 font-semibold w-32 text-center">Warranty</th>
+                <th class="py-2.5 px-3 font-semibold w-24 text-right">Qty</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline text-muted">
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">01</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Cudy AP3000 Outdoor</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">AX3000 Dual-Band Wi-Fi 6 Access Point, IP65 Weather/Dustproof, 6kV Surge Protection, Wall/Pole Mount Kit</div>
+                </td>
+                <td class="py-3 px-3 font-mono text-[11px] text-ink tabular-nums">
+                  3,500–4,500 sq.ft <span class="text-subtle font-sans">(Open)</span><br />
+                  2,200–2,500 sq.ft <span class="text-subtle font-sans">(Heavy Racks)</span>
+                </td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">2 Years</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">3 Units</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">02</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Hikvision DS-3E1510P-EI/M</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">8-Port Gigabit Smart PoE+ Switch + 2× Gigabit Uplinks, 110W Power Budget, Metal Housing</div>
+                </td>
+                <td class="py-3 px-3 text-subtle font-mono text-[11px]">—</td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">2 Years</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">1 Unit</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">03</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Dahua PFM920I-6UN-C Cat6 Cable</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">305 m Box, 100% Pure Oxygen-Free Copper (OFC) UTP Cable for Zero PoE Drop</div>
+                </td>
+                <td class="py-3 px-3 text-subtle font-mono text-[11px]">—</td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">Standard</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">1 Box (305 m)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">04</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Wall-Clipping &amp; Termination Accessories</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">Heavy-Duty Concrete Cable Clips, P-Clips, Wall Plugs, RJ45 Plugs &amp; Factory Patch Cords (300 m Lot)</div>
+                </td>
+                <td class="py-3 px-3 text-subtle font-mono text-[11px]">—</td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">Included</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">1 Lot</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">05</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Turnkey Warehouse Installation &amp; Configuration</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">Direct Wall-Clipping Cabling (No PVC Casing), High-Access AP Mounting (up to 4.5 m), PoE Switch Wall Mount, SSID/Channel Tuning &amp; Signal Walk-Test</div>
+                </td>
+                <td class="py-3 px-3 font-mono text-[11px] text-ink tabular-nums">
+                  10,000–13,500 sq.ft <span class="text-subtle font-sans">Total (Open)</span><br />
+                  6,500–7,500 sq.ft <span class="text-subtle font-sans">(Racks)</span>
+                </td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">6 Months Service</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">1 Job</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-slate-50 border-t border-hairline px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-ink">Turnkey Package Total (All-Inclusive)</span>
+          <span class="font-mono text-base font-bold text-cobalt tabular-nums">
+            <span id="pkgTotal-opt1" data-editable="totalOpt1" data-pkg-total="opt1" contenteditable="true">LKR 263,000.00</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 4B. OPTION 2 TABLE (STRICTLY 5 COLUMNS)                   -->
+      <!-- ========================================================= -->
+      <section id="section-opt2" data-selected="false" class="option-block avoid-break border border-hairline rounded-lg overflow-hidden">
+        <div class="bg-slate-50 px-4 py-3.5 sm:px-5 border-b border-hairline flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] font-bold text-ink">OPTION 02</span>
+              <span class="text-slate-300">/</span>
+              <h3 class="text-sm font-semibold text-ink">TP-Link Omada Warehouse Package</h3>
+              <span class="text-[10px] font-medium uppercase tracking-wider text-muted bg-slate-100 border border-hairline px-2 py-0.5 rounded">
+                Best for Handheld Barcode Scanners &amp; Roaming
+              </span>
+            </div>
+            <p class="text-[11.5px] text-muted mt-0.5">
+              Total Coverage: <span class="font-mono text-ink">9,000–12,000 sq.ft</span> (Open) / <span class="font-mono text-ink">6,000–7,000 sq.ft</span> (Heavy Racks)
+            </p>
+          </div>
+          <button type="button" data-select-btn="opt2" class="no-print inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-md border border-slate-300 bg-white text-ink hover:border-cobalt hover:text-cobalt transition">
+            <span class="w-2 h-2 rounded-full border border-slate-400"></span>
+            <span>Select Option 2</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-hairline bg-white text-[10.5px] uppercase tracking-wider text-subtle">
+                <th class="py-2.5 px-3 font-semibold w-10 text-center">#</th>
+                <th class="py-2.5 px-3 font-semibold">Item &amp; Technical Specification</th>
+                <th class="py-2.5 px-3 font-semibold w-52">Per AP Covered Area</th>
+                <th class="py-2.5 px-3 font-semibold w-32 text-center">Warranty</th>
+                <th class="py-2.5 px-3 font-semibold w-24 text-right">Qty</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline text-muted">
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">01</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">TP-Link Omada EAP225-Outdoor</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">AC1200 Dual-Band Gigabit Access Point, IP65 Weather/Dustproof, Seamless Roaming Ready, Wall/Pole Mount Kit</div>
+                </td>
+                <td class="py-3 px-3 font-mono text-[11px] text-ink tabular-nums">
+                  3,000–4,000 sq.ft <span class="text-subtle font-sans">(Open)</span><br />
+                  2,000–2,300 sq.ft <span class="text-subtle font-sans">(Heavy Racks)</span>
+                </td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">2 Years</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">3 Units</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">02</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Cudy GS1005P</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">5-Port Gigabit PoE+ Switch (4× PoE+ + 1× Gigabit Uplink), 60W Power Budget, Metal Housing</div>
+                </td>
+                <td class="py-3 px-3 text-subtle font-mono text-[11px]">—</td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">2 Years</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">1 Unit</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">03</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Dahua PFM920I-6UN-C Cat6 Cable</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">305 m Box, 100% Pure Oxygen-Free Copper (OFC) UTP Cable</div>
+                </td>
+                <td class="py-3 px-3 text-subtle font-mono text-[11px]">—</td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">Standard</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">1 Box (305 m)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">04</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Wall-Clipping &amp; Termination Accessories</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">Heavy-Duty Concrete Cable Clips, P-Clips, Wall Plugs, RJ45 Plugs &amp; Factory Patch Cords (300 m Lot)</div>
+                </td>
+                <td class="py-3 px-3 text-subtle font-mono text-[11px]">—</td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">Included</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">1 Lot</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">05</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Turnkey Warehouse Installation &amp; Configuration</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">Direct Wall-Clipping Cabling (No PVC Casing), High-Access AP Mounting (up to 4.5 m), PoE Switch Wall Mount, Omada SSID/Roaming Tuning &amp; Signal Walk-Test</div>
+                </td>
+                <td class="py-3 px-3 font-mono text-[11px] text-ink tabular-nums">
+                  9,000–12,000 sq.ft <span class="text-subtle font-sans">Total (Open)</span><br />
+                  6,000–7,000 sq.ft <span class="text-subtle font-sans">(Racks)</span>
+                </td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">6 Months Service</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">1 Job</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-slate-50 border-t border-hairline px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-ink">Turnkey Package Total (All-Inclusive)</span>
+          <span class="font-mono text-base font-bold text-ink tabular-nums">
+            <span id="pkgTotal-opt2" data-editable="totalOpt2" data-pkg-total="opt2" contenteditable="true">LKR 253,000.00</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 4C. OPTION 3 TABLE (STRICTLY 5 COLUMNS)                   -->
+      <!-- ========================================================= -->
+      <section id="section-opt3" data-selected="false" class="option-block avoid-break border border-hairline rounded-lg overflow-hidden">
+        <div class="bg-slate-50 px-4 py-3.5 sm:px-5 border-b border-hairline flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] font-bold text-ink">OPTION 03</span>
+              <span class="text-slate-300">/</span>
+              <h3 class="text-sm font-semibold text-ink">Cudy Budget Warehouse Package</h3>
+              <span class="text-[10px] font-medium uppercase tracking-wider text-muted bg-slate-100 border border-hairline px-2 py-0.5 rounded">
+                Cost-Effective AC1200 IP65 Coverage
+              </span>
+            </div>
+            <p class="text-[11.5px] text-muted mt-0.5">
+              Total Coverage: <span class="font-mono text-ink">7,500–10,500 sq.ft</span> (Open) / <span class="font-mono text-ink">5,500–6,500 sq.ft</span> (Heavy Racks)
+            </p>
+          </div>
+          <button type="button" data-select-btn="opt3" class="no-print inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-md border border-slate-300 bg-white text-ink hover:border-cobalt hover:text-cobalt transition">
+            <span class="w-2 h-2 rounded-full border border-slate-400"></span>
+            <span>Select Option 3</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-hairline bg-white text-[10.5px] uppercase tracking-wider text-subtle">
+                <th class="py-2.5 px-3 font-semibold w-10 text-center">#</th>
+                <th class="py-2.5 px-3 font-semibold">Item &amp; Technical Specification</th>
+                <th class="py-2.5 px-3 font-semibold w-52">Per AP Covered Area</th>
+                <th class="py-2.5 px-3 font-semibold w-32 text-center">Warranty</th>
+                <th class="py-2.5 px-3 font-semibold w-24 text-right">Qty</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline text-muted">
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">01</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Cudy AP1300 Outdoor</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">AC1200 Dual-Band Gigabit Access Point, IP65 Weather/Dustproof, 4kV Surge Protection, Wall/Pole Mount Kit</div>
+                </td>
+                <td class="py-3 px-3 font-mono text-[11px] text-ink tabular-nums">
+                  2,500–3,500 sq.ft <span class="text-subtle font-sans">(Open)</span><br />
+                  1,800–2,100 sq.ft <span class="text-subtle font-sans">(Heavy Racks)</span>
+                </td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">1 Year</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">3 Units</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">02</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Cudy GS1005P</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">5-Port Gigabit PoE+ Switch (4× PoE+ + 1× Gigabit Uplink), 60W Power Budget, Metal Housing</div>
+                </td>
+                <td class="py-3 px-3 text-subtle font-mono text-[11px]">—</td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">2 Years</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">1 Unit</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">03</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Dahua PFM920I-6UN-C Cat6 Cable</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">305 m Box, 100% Pure Oxygen-Free Copper (OFC) UTP Cable</div>
+                </td>
+                <td class="py-3 px-3 text-subtle font-mono text-[11px]">—</td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">Standard</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">1 Box (305 m)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">04</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Wall-Clipping &amp; Termination Accessories</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">Heavy-Duty Concrete Cable Clips, P-Clips, Wall Plugs, RJ45 Plugs &amp; Factory Patch Cords (300 m Lot)</div>
+                </td>
+                <td class="py-3 px-3 text-subtle font-mono text-[11px]">—</td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">Included</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">1 Lot</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-subtle">05</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-ink">Turnkey Warehouse Installation &amp; Configuration</div>
+                  <div class="text-[11px] text-muted mt-0.5 leading-relaxed">Direct Wall-Clipping Cabling (No PVC Casing), High-Access AP Mounting (up to 4.5 m), PoE Switch Wall Mount, SSID/Channel Tuning &amp; Signal Walk-Test</div>
+                </td>
+                <td class="py-3 px-3 font-mono text-[11px] text-ink tabular-nums">
+                  7,500–10,500 sq.ft <span class="text-subtle font-sans">Total (Open)</span><br />
+                  5,500–6,500 sq.ft <span class="text-subtle font-sans">(Racks)</span>
+                </td>
+                <td class="py-3 px-3 text-center font-mono text-[11px] text-ink">6 Months Service</td>
+                <td class="py-3 px-3 text-right font-mono font-medium text-ink tabular-nums">1 Job</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-slate-50 border-t border-hairline px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-ink">Turnkey Package Total (All-Inclusive)</span>
+          <span class="font-mono text-base font-bold text-ink tabular-nums">
+            <span id="pkgTotal-opt3" data-editable="totalOpt3" data-pkg-total="opt3" contenteditable="true">LKR 230,000.00</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- 5. SCOPE, TERMS, EXCLUSIONS & BANKING DETAILS -->
+      <section class="avoid-break grid grid-cols-1 md:grid-cols-12 gap-6 pt-2 border-t border-hairline">
+        <!-- Left 7 cols: Scope, Exclusions & Terms -->
+        <div class="md:col-span-7 space-y-3">
+          <h3 class="text-[11px] font-semibold uppercase tracking-[0.12em] text-subtle">
+            Scope, Exclusions &amp; Terms
+          </h3>
+          <dl class="space-y-2.5 text-[11.5px] leading-relaxed text-muted">
+            <div>
+              <dt class="inline font-semibold text-ink">Cabling Method: </dt>
+              <dd class="inline">Direct high-level wall clipping using concrete clips/P-clips (minimum 2.5 m–3 m clearance, 30 cm separation from AC power lines). No PVC casing/conduit, no network rack, and no UPS included in this turnkey scope.</dd>
+            </div>
+            <div>
+              <dt class="inline font-semibold text-ink">Exclusions: </dt>
+              <dd class="inline">Physical damage to exposed wall-clipped cabling, downtime/damage from power surges or flickers (due to no UPS), scaffolding/scissor-lift rental above 4.5 m mounting height, and 13A AC power socket provisioning.</dd>
+            </div>
+            <div>
+              <dt class="inline font-semibold text-ink">Payment Terms: </dt>
+              <dd class="inline">60% mobilization advance upon option approval; 40% balance upon installation completion, signal walk-test, and handover.</dd>
+            </div>
+            <div>
+              <dt class="inline font-semibold text-ink">Quotation Validity: </dt>
+              <dd class="inline">14 days from issue date; hardware warranty per manufacturer/local distributor terms.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Right 5 cols: Commercial Bank Details -->
+        <div class="md:col-span-5">
+          <div class="bg-slate-50 border border-hairline rounded-lg p-4 h-full flex flex-col justify-between">
+            <div>
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.12em] text-subtle mb-3">
+                Bank Transfer Details
+              </h3>
+              <dl class="space-y-2 text-xs">
+                <div>
+                  <dt class="text-[10.5px] text-subtle uppercase tracking-wider">Bank</dt>
+                  <dd class="font-medium text-ink">Commercial Bank of Ceylon PLC</dd>
+                </div>
+                <div>
+                  <dt class="text-[10.5px] text-subtle uppercase tracking-wider">Branch</dt>
+                  <dd class="font-medium text-ink">
+                    <span id="fieldBankBranch" data-editable="bankBranch" contenteditable="true">Kahawatta</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-[10.5px] text-subtle uppercase tracking-wider">Account Name</dt>
+                  <dd class="font-medium text-ink">S C Sitharu</dd>
+                </div>
+                <div>
+                  <dt class="text-[10.5px] text-subtle uppercase tracking-wider">Account Number</dt>
+                  <dd class="flex items-center justify-between gap-2 mt-0.5">
+                    <span id="bankAccNo" class="font-mono text-sm font-bold text-ink tracking-wide tabular-nums">8024130468</span>
+                    <button type="button" id="btnCopyAcc" class="no-print inline-flex items-center gap-1 text-[11px] font-medium text-cobalt hover:text-blue-800 bg-white border border-hairline hover:border-blue-300 px-2 py-1 rounded transition">
+                      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                      </svg>
+                      <span id="copyAccLabel">Copy</span>
+                    </button>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <p class="text-[10.5px] text-subtle mt-4 pt-2.5 border-t border-hairline">
+              Share transfer slip via WhatsApp (<span class="font-mono">071 626 6175</span>) or email (<span class="font-mono">sitharuc@gmail.com</span>).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. AUTHORIZATION & CLIENT ACCEPTANCE BLOCK + INLINE EMAIL CTA -->
+      <section class="avoid-break grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 border-t border-hairline">
+        <div>
+          <div class="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-subtle mb-8">
+            Prepared &amp; Authorized By
+          </div>
+          <div class="border-t border-slate-300 pt-2.5 max-w-xs">
+            <div class="text-xs font-semibold text-ink">S C Sitharu</div>
+            <div class="text-[11px] text-muted">Electronics Engineer | SITH PRODUCTION</div>
+            <div class="text-[11px] text-subtle mt-0.5">NDT, University of Moratuwa</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-subtle mb-8">
+            Client Approval &amp; Stamp
+          </div>
+          <div class="border-t border-slate-300 pt-2.5 max-w-sm space-y-1.5 text-[11px] text-muted">
+            <div id="approvalClientName" class="text-xs font-semibold text-ink">LPPL - Supply Chain Innovation &amp; Systems</div>
+            <div id="approvalClientSub" class="text-[11px] text-muted">Executive | hasinduc@efl.global</div>
+            <div class="flex justify-between pt-1">
+              <span>Selected Proposal:</span>
+              <span id="approvalSelectedOption" class="font-mono font-semibold text-cobalt tabular-nums">Option 1 (LKR 263,000.00)</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Signature &amp; Date:</span>
+              <span class="border-b border-dotted border-slate-300 w-36"></span>
+            </div>
+            <div class="pt-3 no-print">
+              <button type="button" data-action="confirm-email" class="w-full inline-flex items-center justify-center gap-2 text-xs font-semibold text-white bg-cobalt hover:bg-blue-800 px-4 py-2.5 rounded-lg transition shadow-xs">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>Send Selected Option Approval via Email</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 7. CORE ENGINEERING SERVICES STRIP (Exact 6 Services in Balanced 3×2 Grid) -->
+    <footer class="avoid-break bg-slate-50 border-t border-hairline px-6 py-6 sm:px-9">
+      <div class="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-subtle mb-3">
+        Core Engineering Services — SITH PRODUCTION
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div class="bg-white border border-hairline rounded-md p-3">
+          <div class="text-xs font-semibold text-ink">Electronic PCB Diagnosing</div>
+          <p class="text-[11px] text-muted mt-1 leading-relaxed">
+            Component-level fault finding, SMD rework, and industrial control board repair.
+          </p>
+        </div>
+
+        <div class="bg-white border border-hairline rounded-md p-3">
+          <div class="text-xs font-semibold text-ink">Electrical Wiring Troubleshooting</div>
+          <p class="text-[11px] text-muted mt-1 leading-relaxed">
+            Panel diagnostics, continuity testing, and commercial/industrial fault isolation.
+          </p>
+        </div>
+
+        <div class="bg-white border border-hairline rounded-md p-3">
+          <div class="text-xs font-semibold text-ink">Automation Systems</div>
+          <p class="text-[11px] text-muted mt-1 leading-relaxed">
+            Custom PLC, microcontroller, sensor, and relay-based industrial control solutions.
+          </p>
+        </div>
+
+        <div class="bg-white border border-hairline rounded-md p-3">
+          <div class="text-xs font-semibold text-ink">Data System Handling</div>
+          <p class="text-[11px] text-muted mt-1 leading-relaxed">
+            Structured networking, industrial telemetry, logging, and reliable data infrastructure.
+          </p>
+        </div>
+
+        <div class="bg-white border border-hairline rounded-md p-3">
+          <div class="text-xs font-semibold text-ink">SCADA (HMI) Design</div>
+          <p class="text-[11px] text-muted mt-1 leading-relaxed">
+            Real-time monitoring interfaces, supervisory control dashboards, and plant visualization.
+          </p>
+        </div>
+
+        <div class="bg-white border border-hairline rounded-md p-3">
+          <div class="text-xs font-semibold text-ink">Network System Design &amp; Installation</div>
+          <p class="text-[11px] text-muted mt-1 leading-relaxed">
+            Commercial &amp; warehouse Wi-Fi architecture, structured Cat6 cabling, and PoE switching.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- 8. EMAIL DISPATCH MODAL (Selected Option Only) -->
+  <div id="emailModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[1px] p-4" role="dialog" aria-modal="true" aria-labelledby="emailModalTitle">
+    <div class="bg-white border border-hairline rounded-xl max-w-xl w-full p-5 sm:p-6 shadow-xl max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-hairline">
+        <div>
+          <div class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-cobalt">Email Approval Dispatch</div>
+          <h3 id="emailModalTitle" class="text-sm sm:text-base font-semibold text-ink mt-0.5">Confirm &amp; Send Selected Option</h3>
+        </div>
+        <button type="button" id="btnCloseEmailModalIcon" class="text-subtle hover:text-ink p-1 rounded-md transition" aria-label="Close modal">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Preview & Note Area -->
+      <div class="mt-4 space-y-3 overflow-y-auto pr-1 flex-1">
+        <!-- Recipient & Subject Metadata -->
+        <div class="bg-slate-50 border border-hairline rounded-lg p-3 text-xs space-y-1.5">
+          <div class="flex flex-wrap justify-between gap-2">
+            <span class="text-subtle font-medium">To:</span>
+            <span class="font-mono font-semibold text-ink">sitharuc@gmail.com</span>
+          </div>
+          <div class="flex flex-col gap-0.5 pt-1 border-t border-hairline">
+            <span class="text-subtle font-medium">Subject:</span>
+            <span id="modalEmailSubject" class="font-medium text-ink"></span>
+          </div>
+        </div>
+
+        <!-- Optional Client Note Input (Live-Updates Email Body & Links) -->
+        <div>
+          <label for="clientNoteInput" class="block text-[11px] font-semibold uppercase tracking-wider text-subtle mb-1">
+            Optional Client Note (e.g., PO Number or Preferred Installation Date)
+          </label>
+          <input type="text" id="clientNoteInput" placeholder="e.g., PO #LPPL-2026-884 — Preferred start date: Monday 9:00 AM" class="w-full text-xs text-ink bg-white border border-slate-300 focus:border-cobalt focus:outline-none rounded-lg px-3 py-2 transition" />
+        </div>
+
+        <!-- Formatted Plain-Text Email Body Preview -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-subtle">Email Body Preview (Selected Option Only)</span>
+            <span id="modalOptionPill" class="font-mono text-[10.5px] font-semibold text-cobalt bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">Option 1</span>
+          </div>
+          <pre id="modalEmailBodyPreview" class="bg-slate-50 border border-hairline rounded-lg p-3 text-[11px] font-mono text-ink whitespace-pre-wrap leading-relaxed max-h-52 overflow-y-auto"></pre>
+        </div>
+      </div>
+
+      <!-- Dispatch Action Buttons -->
+      <div class="mt-4 pt-3.5 border-t border-hairline space-y-2">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <a id="btnOpenMailApp" href="mailto:sitharuc@gmail.com" class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-cobalt hover:bg-blue-800 px-3 py-2.5 rounded-lg transition text-center">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Open Default Mail App</span>
+          </a>
+
+          <a id="btnOpenGmailWeb" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-ink bg-white hover:bg-slate-50 border border-slate-300 px-3 py-2.5 rounded-lg transition text-center">
+            <span>Open in Gmail Web</span>
+          </a>
+
+          <a id="btnOpenOutlookWeb" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-ink bg-white hover:bg-slate-50 border border-slate-300 px-3 py-2.5 rounded-lg transition text-center">
+            <span>Open in Outlook Web</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btnCopyEmailContent" class="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-cobalt bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-2 rounded-lg transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy Email Content</span>
+          </button>
+
+          <button type="button" id="btnCloseEmailModal" class="inline-flex items-center justify-center text-xs font-medium text-muted hover:text-ink bg-white hover:bg-slate-50 border border-hairline px-3 py-2 rounded-lg transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRMATION MODAL (No window.confirm) -->
+  <div id="resetModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[1px] p-4" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="bg-white border border-hairline rounded-xl max-w-sm w-full p-5 shadow-lg">
+      <h3 id="resetModalTitle" class="text-sm font-semibold text-ink">Reset Quotation Draft?</h3>
+      <p class="text-xs text-muted mt-1.5 leading-relaxed">
+        This will clear all locally saved inline edits (client details, dates, branch, and package totals) and restore the default values.
+      </p>
+      <div class="mt-4 flex items-center justify-end gap-2">
+        <button type="button" id="btnCancelReset" class="text-xs font-medium text-muted hover:text-ink px-3 py-1.5 rounded-lg border border-hairline bg-white transition">
+          Cancel
+        </button>
+        <button type="button" id="btnConfirmReset" class="text-xs font-semibold text-white bg-ink hover:bg-slate-800 px-3 py-1.5 rounded-lg transition">
+          Restore Defaults
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTWEIGHT STATUS TOAST (No window.alert) -->
+  <div id="statusToast" class="no-print fixed bottom-5 right-5 z-50 hidden bg-ink text-white text-xs font-medium px-3.5 py-2.5 rounded-lg shadow-md border border-slate-700">
+    Copied to clipboard
+  </div>
+
+  <!-- MODULAR CLIENT SCRIPT -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'sith_production_warehouse_qt_v8';
+      const RECIPIENT_EMAIL = 'sitharuc@gmail.com';
+      const WHATSAPP_NUMBER = '94716266175';
+
+      const OPTION_DATA = {
+        opt1: {
+          num: '1',
+          code: '01',
+          title: 'Cudy Wi-Fi 6 High-Capacity Package',
+          subtitle: 'Recommended — High Client Density & Throughput',
+          defaultBadge: 'Recommended',
+          totalCoverage: '10,000–13,500 sq.ft (Open) / 6,500–7,500 sq.ft (Heavy Racks)',
+          items: [
+            {
+              no: '01',
+              name: 'Cudy AP3000 Outdoor',
+              spec: 'AX3000 Dual-Band Wi-Fi 6 Access Point, IP65 Weather/Dustproof, 6kV Surge Protection, Wall/Pole Mount Kit',
+              coverage: '3,500–4,500 sq.ft (Open) / 2,200–2,500 sq.ft (Heavy Racks)',
+              warranty: '2 Years',
+              qty: '3 Units'
+            },
+            {
+              no: '02',
+              name: 'Hikvision DS-3E1510P-EI/M',
+              spec: '8-Port Gigabit Smart PoE+ Switch + 2x Gigabit Uplinks, 110W Power Budget, Metal Housing',
+              coverage: 'N/A',
+              warranty: '2 Years',
+              qty: '1 Unit'
+            },
+            {
+              no: '03',
+              name: 'Dahua PFM920I-6UN-C Cat6 Cable',
+              spec: '305 m Box, 100% Pure Oxygen-Free Copper (OFC) UTP Cable for Zero PoE Drop',
+              coverage: 'N/A',
+              warranty: 'Standard',
+              qty: '1 Box (305 m)'
+            },
+            {
+              no: '04',
+              name: 'Wall-Clipping & Termination Accessories',
+              spec: 'Heavy-Duty Concrete Cable Clips, P-Clips, Wall Plugs, RJ45 Plugs & Factory Patch Cords (300 m Lot)',
+              coverage: 'N/A',
+              warranty: 'Included',
+              qty: '1 Lot'
+            },
+            {
+              no: '05',
+              name: 'Turnkey Warehouse Installation & Configuration',
+              spec: 'Direct Wall-Clipping Cabling (No PVC Casing), High-Access AP Mounting (up to 4.5 m), PoE Switch Wall Mount, SSID/Channel Tuning & Signal Walk-Test',
+              coverage: '10,000–13,500 sq.ft Total (Open) / 6,500–7,500 sq.ft (Racks)',
+              warranty: '6 Months Service',
+              qty: '1 Job'
+            }
+          ]
+        },
+        opt2: {
+          num: '2',
+          code: '02',
+          title: 'TP-Link Omada Warehouse Package',
+          subtitle: 'Best for Handheld Barcode Scanners & Roaming',
+          defaultBadge: 'Best for Scanners',
+          totalCoverage: '9,000–12,000 sq.ft (Open) / 6,000–7,000 sq.ft (Heavy Racks)',
+          items: [
+            {
+              no: '01',
+              name: 'TP-Link Omada EAP225-Outdoor',
+              spec: 'AC1200 Dual-Band Gigabit Access Point, IP65 Weather/Dustproof, Seamless Roaming Ready, Wall/Pole Mount Kit',
+              coverage: '3,000–4,000 sq.ft (Open) / 2,000–2,300 sq.ft (Heavy Racks)',
+              warranty: '2 Years',
+              qty: '3 Units'
+            },
+            {
+              no: '02',
+              name: 'Cudy GS1005P',
+              spec: '5-Port Gigabit PoE+ Switch (4x PoE+ + 1x Gigabit Uplink), 60W Power Budget, Metal Housing',
+              coverage: 'N/A',
+              warranty: '2 Years',
+              qty: '1 Unit'
+            },
+            {
+              no: '03',
+              name: 'Dahua PFM920I-6UN-C Cat6 Cable',
+              spec: '305 m Box, 100% Pure Oxygen-Free Copper (OFC) UTP Cable',
+              coverage: 'N/A',
+              warranty: 'Standard',
+              qty: '1 Box (305 m)'
+            },
+            {
+              no: '04',
+              name: 'Wall-Clipping & Termination Accessories',
+              spec: 'Heavy-Duty Concrete Cable Clips, P-Clips, Wall Plugs, RJ45 Plugs & Factory Patch Cords (300 m Lot)',
+              coverage: 'N/A',
+              warranty: 'Included',
+              qty: '1 Lot'
+            },
+            {
+              no: '05',
+              name: 'Turnkey Warehouse Installation & Configuration',
+              spec: 'Direct Wall-Clipping Cabling (No PVC Casing), High-Access AP Mounting (up to 4.5 m), PoE Switch Wall Mount, Omada SSID/Roaming Tuning & Signal Walk-Test',
+              coverage: '9,000–12,000 sq.ft Total (Open) / 6,000–7,000 sq.ft (Racks)',
+              warranty: '6 Months Service',
+              qty: '1 Job'
+            }
+          ]
+        },
+        opt3: {
+          num: '3',
+          code: '03',
+          title: 'Cudy Budget Warehouse Package',
+          subtitle: 'Cost-Effective AC1200 IP65 Coverage',
+          defaultBadge: 'Cost-Effective IP65',
+          totalCoverage: '7,500–10,500 sq.ft (Open) / 5,500–6,500 sq.ft (Heavy Racks)',
+          items: [
+            {
+              no: '01',
+              name: 'Cudy AP1300 Outdoor',
+              spec: 'AC1200 Dual-Band Gigabit Access Point, IP65 Weather/Dustproof, 4kV Surge Protection, Wall/Pole Mount Kit',
+              coverage: '2,500–3,500 sq.ft (Open) / 1,800–2,100 sq.ft (Heavy Racks)',
+              warranty: '1 Year',
+              qty: '3 Units'
+            },
+            {
+              no: '02',
+              name: 'Cudy GS1005P',
+              spec: '5-Port Gigabit PoE+ Switch (4x PoE+ + 1x Gigabit Uplink), 60W Power Budget, Metal Housing',
+              coverage: 'N/A',
+              warranty: '2 Years',
+              qty: '1 Unit'
+            },
+            {
+              no: '03',
+              name: 'Dahua PFM920I-6UN-C Cat6 Cable',
+              spec: '305 m Box, 100% Pure Oxygen-Free Copper (OFC) UTP Cable',
+              coverage: 'N/A',
+              warranty: 'Standard',
+              qty: '1 Box (305 m)'
+            },
+            {
+              no: '04',
+              name: 'Wall-Clipping & Termination Accessories',
+              spec: 'Heavy-Duty Concrete Cable Clips, P-Clips, Wall Plugs, RJ45 Plugs & Factory Patch Cords (300 m Lot)',
+              coverage: 'N/A',
+              warranty: 'Included',
+              qty: '1 Lot'
+            },
+            {
+              no: '05',
+              name: 'Turnkey Warehouse Installation & Configuration',
+              spec: 'Direct Wall-Clipping Cabling (No PVC Casing), High-Access AP Mounting (up to 4.5 m), PoE Switch Wall Mount, SSID/Channel Tuning & Signal Walk-Test',
+              coverage: '7,500–10,500 sq.ft Total (Open) / 5,500–6,500 sq.ft (Racks)',
+              warranty: '6 Months Service',
+              qty: '1 Job'
+            }
+          ]
+        }
+      };
+
+      const DEFAULTS = {
+        quoteNo: 'SP-QT-2026-041',
+        quoteDate: '11 December 2026',
+        validUntil: '25 December 2026',
+        clientName: 'LPPL - Supply Chain Innovation & Systems',
+        attention: 'Executive',
+        clientEmail: 'hasinduc@efl.global',
+        siteLocation: '390 Avissawella Rd, Colombo',
+        projectTitle: 'Warehouse Wireless Network Deployment (3× IP65 Wall-Mounted APs & PoE Switching)',
+        reference: '305 m Full Copper Cat6 (Direct Wall-Clipped, No PVC Casing, No UPS, No Rack)',
+        bankBranch: 'Kahawatta',
+        totalOpt1: 'LKR 263,000.00',
+        totalOpt2: 'LKR 253,000.00',
+        totalOpt3: 'LKR 230,000.00'
+      };
+
+      const state = {
+        selectedOption: 'opt1',
+        viewMode: 'all', // 'all' | 'selected'
+        desktopForced: false,
+        saveTimer: null,
+        toastTimer: null
+      };
+
+      /* ---------- Utility Helpers ---------- */
+      function getFieldValue(key) {
+        const el = document.querySelector(`[data-editable="${key}"]`);
+        return el ? el.innerText.trim() : (DEFAULTS[key] || '');
+      }
+
+      function getOptionTotal(optKey) {
+        const el = document.getElementById(`pkgTotal-${optKey}`);
+        return el ? el.innerText.trim() : '';
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById('statusToast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('hidden');
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2800);
+      }
+
+      function copyTextSafe(text, successMsg) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Copy failed — please select text manually');
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+
+      /* ---------- LocalStorage Persistence ---------- */
+      function saveDraft() {
+        try {
+          const payload = {
+            selectedOption: state.selectedOption,
+            fields: {}
+          };
+          document.querySelectorAll('[data-editable]').forEach((el) => {
+            const key = el.getAttribute('data-editable');
+            if (key) payload.fields[key] = el.innerText.trim();
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      function scheduleSave() {
+        clearTimeout(state.saveTimer);
+        state.saveTimer = setTimeout(saveDraft, 250);
+      }
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.fields) {
+            Object.entries(parsed.fields).forEach(([key, val]) => {
+              const el = document.querySelector(`[data-editable="${key}"]`);
+              if (el && typeof val === 'string' && val.length > 0) {
+                el.innerText = val;
+              }
+            });
+          }
+          if (parsed && parsed.selectedOption && OPTION_DATA[parsed.selectedOption]) {
+            state.selectedOption = parsed.selectedOption;
+          }
+        } catch (err) {
+          // Ignore malformed localStorage
+        }
+      }
+
+      /* ---------- Live Data Sync ---------- */
+      function syncAllTotals() {
+        ['opt1', 'opt2', 'opt3'].forEach((opt) => {
+          const src = document.getElementById(`pkgTotal-${opt}`);
+          const dst = document.getElementById(`cardPrice-${opt}`);
+          if (src && dst) {
+            dst.textContent = src.innerText.trim();
+          }
+        });
+        syncSelectedIndicators();
+      }
+
+      function syncClientEmailLink() {
+        const emailEl = document.getElementById('fieldClientEmail');
+        const linkEl = document.getElementById('linkClientEmail');
+        if (emailEl && linkEl) {
+          const email = emailEl.innerText.trim();
+          linkEl.setAttribute('href', email ? `mailto:${email}` : '#');
+        }
+      }
+
+      function syncSelectedIndicators() {
+        const meta = OPTION_DATA[state.selectedOption];
+        const total = getOptionTotal(state.selectedOption);
+
+        // Toolbar live pill
+        const toolbarLabel = document.getElementById('toolbarSelectedLabel');
+        if (toolbarLabel) {
+          toolbarLabel.textContent = `Selected: Option ${meta.num} — ${total}`;
+        }
+
+        // Acceptance block sync
+        const clientNameEl = document.getElementById('approvalClientName');
+        const clientSubEl = document.getElementById('approvalClientSub');
+        const selectedOptEl = document.getElementById('approvalSelectedOption');
+
+        if (clientNameEl) clientNameEl.textContent = getFieldValue('clientName');
+        if (clientSubEl) {
+          clientSubEl.textContent = `${getFieldValue('attention')} | ${getFieldValue('clientEmail')}`;
+        }
+        if (selectedOptEl) {
+          selectedOptEl.textContent = `Option ${meta.num} (${total})`;
+        }
+      }
+
+      /* ---------- Option Selection & View Mode ---------- */
+      function setSelectedOption(optKey) {
+        if (!OPTION_DATA[optKey]) return;
+        state.selectedOption = optKey;
+
+        // Update comparison cards
+        document.querySelectorAll('[data-card-opt]').forEach((card) => {
+          const key = card.getAttribute('data-card-opt');
+          const isSelected = key === optKey;
+          card.setAttribute('data-selected', isSelected ? 'true' : 'false');
+
+          const badge = card.querySelector(`[data-card-badge="${key}"]`);
+          if (badge) {
+            if (isSelected) {
+              badge.textContent = 'Selected';
+              badge.className = 'text-[10px] font-semibold uppercase tracking-wider text-cobalt bg-blue-50 border border-blue-200 px-2 py-0.5 rounded';
+            } else {
+              badge.textContent = OPTION_DATA[key].defaultBadge;
+              badge.className = 'text-[10px] font-medium uppercase tracking-wider text-muted bg-slate-100 border border-hairline px-2 py-0.5 rounded';
+            }
+          }
+        });
+
+        // Update option sections & select buttons
+        ['opt1', 'opt2', 'opt3'].forEach((key) => {
+          const isSelected = key === optKey;
+          const section = document.getElementById(`section-${key}`);
+          const btn = document.querySelector(`[data-select-btn="${key}"]`);
+          const num = OPTION_DATA[key].num;
+
+          if (section) {
+            section.setAttribute('data-selected', isSelected ? 'true' : 'false');
+          }
+
+          if (btn) {
+            if (isSelected) {
+              btn.className = 'no-print inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-md border border-cobalt bg-cobalt text-white transition';
+              btn.innerHTML = `<span class="w-2 h-2 rounded-full bg-white"></span><span>Option ${num} Selected</span>`;
+            } else {
+              btn.className = 'no-print inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-md border border-slate-300 bg-white text-ink hover:border-cobalt hover:text-cobalt transition';
+              btn.innerHTML = `<span class="w-2 h-2 rounded-full border border-slate-400"></span><span>Select Option ${num}</span>`;
+            }
+          }
+        });
+
+        applyViewMode(state.viewMode);
+        syncSelectedIndicators();
+        scheduleSave();
+      }
+
+      function applyViewMode(mode) {
+        state.viewMode = mode;
+
+        document.querySelectorAll('.view-mode-btn').forEach((btn) => {
+          const isActive = btn.getAttribute('data-view-mode') === mode;
+          if (isActive) {
+            btn.className = 'view-mode-btn text-xs font-semibold px-2.5 py-1.5 rounded-md bg-white text-ink border border-hairline transition';
+          } else {
+            btn.className = 'view-mode-btn text-xs font-medium px-2.5 py-1.5 rounded-md text-muted hover:text-ink border border-transparent transition';
+          }
+        });
+
+        ['opt1', 'opt2', 'opt3'].forEach((key) => {
+          const section = document.getElementById(`section-${key}`);
+          if (!section) return;
+          if (mode === 'all') {
+            section.classList.remove('hidden');
+          } else {
+            section.classList.toggle('hidden', key !== state.selectedOption);
+          }
+        });
+      }
+
+      /* ---------- Email Payload Builder (Selected Option Only) ---------- */
+      function buildEmailPayload(optKey, clientNote) {
+        const meta = OPTION_DATA[optKey];
+        const quoteNo = getFieldValue('quoteNo');
+        const quoteDate = getFieldValue('quoteDate');
+        const validUntil = getFieldValue('validUntil');
+        const clientName = getFieldValue('clientName');
+        const attention = getFieldValue('attention');
+        const clientEmail = getFieldValue('clientEmail');
+        const siteLocation = getFieldValue('siteLocation');
+        const total = getOptionTotal(optKey);
+
+        const subject = `Quotation Approval — Option ${meta.num}: ${meta.title} (${quoteNo}) | ${clientName}`;
+
+        const itemLines = meta.items.map((item) => {
+          const covLine = item.coverage !== 'N/A' ? `\n   Coverage: ${item.coverage}` : '';
+          return `${item.no}. ${item.name} — Qty: ${item.qty} | Warranty: ${item.warranty}\n   Spec: ${item.spec}${covLine}`;
+        }).join('\n\n');
+
+        const noteBlock = clientNote && clientNote.trim()
+          ? `\nCLIENT NOTE / PO REFERENCE:\n${clientNote.trim()}\n`
+          : '';
+
+        const body = [
+          `Dear S C Sitharu (SITH PRODUCTION),`,
+          ``,
+          `We hereby confirm and approve the following selected option from Technical Quotation ${quoteNo}:`,
+          ``,
+          `==================================================`,
+          `SELECTED OPTION: Option ${meta.num} — ${meta.title}`,
+          `TURNKEY PACKAGE TOTAL (ALL-INCLUSIVE): ${total}`,
+          `TOTAL WAREHOUSE COVERAGE: ${meta.totalCoverage}`,
+          `==================================================`,
+          ``,
+          `INCLUDED TECHNICAL SCOPE (OPTION ${meta.num} ONLY):`,
+          itemLines,
+          ``,
+          `CLIENT & SITE DETAILS:`,
+          `- Organization : ${clientName}`,
+          `- Attention    : ${attention}`,
+          `- Email        : ${clientEmail}`,
+          `- Site Address : ${siteLocation}`,
+          `- Quotation No.: ${quoteNo} (Dated: ${quoteDate} | Valid Until: ${validUntil})`,
+          noteBlock,
+          `Please confirm receipt and share the mobilization schedule to proceed.`,
+          ``,
+          `Best regards,`,
+          `${attention}`,
+          `${clientName}`
+        ].join('\n');
+
+        const mailtoUrl = `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(RECIPIENT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const outlookUrl = `https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(RECIPIENT_EMAIL)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        return { subject, body, mailtoUrl, gmailUrl, outlookUrl };
+      }
+
+      /* ---------- Email Dispatch Modal ---------- */
+      function refreshEmailModalContent() {
+        const optKey = state.selectedOption;
+        const meta = OPTION_DATA[optKey];
+        const noteInput = document.getElementById('clientNoteInput');
+        const noteVal = noteInput ? noteInput.value : '';
+        const payload = buildEmailPayload(optKey, noteVal);
+
+        const subjectEl = document.getElementById('modalEmailSubject');
+        const bodyEl = document.getElementById('modalEmailBodyPreview');
+        const pillEl = document.getElementById('modalOptionPill');
+        const mailAppBtn = document.getElementById('btnOpenMailApp');
+        const gmailBtn = document.getElementById('btnOpenGmailWeb');
+        const outlookBtn = document.getElementById('btnOpenOutlookWeb');
+
+        if (subjectEl) subjectEl.textContent = payload.subject;
+        if (bodyEl) bodyEl.textContent = payload.body;
+        if (pillEl) pillEl.textContent = `Option ${meta.num} — ${getOptionTotal(optKey)}`;
+        if (mailAppBtn) mailAppBtn.setAttribute('href', payload.mailtoUrl);
+        if (gmailBtn) gmailBtn.setAttribute('href', payload.gmailUrl);
+        if (outlookBtn) outlookBtn.setAttribute('href', payload.outlookUrl);
+
+        return payload;
+      }
+
+      function openEmailDispatchModal(triggerMailtoImmediately) {
+        const payload = refreshEmailModalContent();
+        const modal = document.getElementById('emailModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+        if (triggerMailtoImmediately) {
+          setTimeout(() => {
+            window.location.href = payload.mailtoUrl;
+          }, 150);
+        }
+      }
+
+      function closeEmailModal() {
+        const modal = document.getElementById('emailModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      /* ---------- WhatsApp Confirmation ---------- */
+      function openWhatsAppConfirmation() {
+        const optKey = state.selectedOption;
+        const meta = OPTION_DATA[optKey];
+        const quoteNo = getFieldValue('quoteNo');
+        const clientName = getFieldValue('clientName');
+        const total = getOptionTotal(optKey);
+
+        const text = [
+          `Hello S C Sitharu (SITH PRODUCTION),`,
+          `We would like to confirm our Warehouse Wi-Fi quotation:`,
+          `- Quotation No: ${quoteNo}`,
+          `- Client: ${clientName}`,
+          `- Selected Option: Option ${meta.num} — ${meta.title}`,
+          `- Turnkey Total: ${total}`,
+          `Please share the next steps for scheduling.`
+        ].join('\n');
+
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      }
+
+      /* ---------- Reset Draft Modal ---------- */
+      function openResetModal() {
+        const modal = document.getElementById('resetModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeResetModal() {
+        const modal = document.getElementById('resetModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      function confirmResetDraft() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // ignore
+        }
+        Object.entries(DEFAULTS).forEach(([key, val]) => {
+          const el = document.querySelector(`[data-editable="${key}"]`);
+          if (el) el.innerText = val;
+        });
+        syncAllTotals();
+        syncClientEmailLink();
+        applyViewMode('all');
+        setSelectedOption('opt1');
+        closeResetModal();
+        showToast('Draft restored to default values');
+      }
+
+      /* ---------- Event Delegation & Listeners ---------- */
+      function bindEvents() {
+        // Inline edits: sync totals, email, approval block & schedule debounced save
+        document.addEventListener('input', (e) => {
+          const target = e.target;
+          if (!(target instanceof HTMLElement)) return;
+
+          if (target.id === 'clientNoteInput') {
+            refreshEmailModalContent();
+            return;
+          }
+
+          if (target.hasAttribute('data-pkg-total')) {
+            syncAllTotals();
+          }
+          if (target.id === 'fieldClientEmail') {
+            syncClientEmailLink();
+            syncSelectedIndicators();
+          }
+          if (target.id === 'fieldClientName' || target.id === 'fieldAttention' || target.id === 'fieldSiteLocation') {
+            syncSelectedIndicators();
+          }
+          if (target.hasAttribute('data-editable')) {
+            scheduleSave();
+          }
+        });
+
+        // Delegated clicks
+        document.addEventListener('click', (e) => {
+          const target = e.target;
+          if (!(target instanceof HTMLElement)) return;
+
+          const viewBtn = target.closest('.view-mode-btn');
+          if (viewBtn) {
+            applyViewMode(viewBtn.getAttribute('data-view-mode'));
+            return;
+          }
+
+          const card = target.closest('[data-card-opt]');
+          if (card) {
+            setSelectedOption(card.getAttribute('data-card-opt'));
+            return;
+          }
+
+          const selectBtn = target.closest('[data-select-btn]');
+          if (selectBtn) {
+            setSelectedOption(selectBtn.getAttribute('data-select-btn'));
+            return;
+          }
+
+          const emailActionBtn = target.closest('[data-action="confirm-email"]');
+          if (emailActionBtn) {
+            openEmailDispatchModal(true);
+            return;
+          }
+        });
+
+        // Keyboard accessibility
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            const card = e.target instanceof HTMLElement ? e.target.closest('[data-card-opt]') : null;
+            if (card) {
+              e.preventDefault();
+              setSelectedOption(card.getAttribute('data-card-opt'));
+            }
+          }
+          if (e.key === 'Escape') {
+            closeEmailModal();
+            closeResetModal();
+          }
+        });
+
+        // Desktop View Toggle
+        document.getElementById('btnDesktopView')?.addEventListener('click', () => {
+          state.desktopForced = !state.desktopForced;
+          document.body.classList.toggle('desktop-view-forced', state.desktopForced);
+          const label = document.getElementById('desktopViewLabel');
+          if (label) label.textContent = state.desktopForced ? 'Mobile View' : 'Desktop View';
+        });
+
+        // WhatsApp
+        document.getElementById('btnConfirmWhatsApp')?.addEventListener('click', openWhatsAppConfirmation);
+
+        // Copy Bank Account
+        document.getElementById('btnCopyAcc')?.addEventListener('click', () => {
+          const accNo = document.getElementById('bankAccNo')?.innerText.trim() || '8024130468';
+          copyTextSafe(accNo, `Account number ${accNo} copied`);
+          const lbl = document.getElementById('copyAccLabel');
+          if (lbl) {
+            lbl.textContent = 'Copied';
+            setTimeout(() => { lbl.textContent = 'Copy'; }, 1800);
+          }
+        });
+
+        // Copy Full Email Content
+        document.getElementById('btnCopyEmailContent')?.addEventListener('click', () => {
+          const payload = refreshEmailModalContent();
+          const fullText = `To: ${RECIPIENT_EMAIL}\nSubject: ${payload.subject}\n\n${payload.body}`;
+          copyTextSafe(fullText, 'Full email content copied to clipboard');
+        });
+
+        // Email Modal Close
+        document.getElementById('btnCloseEmailModal')?.addEventListener('click', closeEmailModal);
+        document.getElementById('btnCloseEmailModalIcon')?.addEventListener('click', closeEmailModal);
+        document.getElementById('emailModal')?.addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) closeEmailModal();
+        });
+
+        // Reset Modal
+        document.getElementById('btnResetDraft')?.addEventListener('click', openResetModal);
+        document.getElementById('btnCancelReset')?.addEventListener('click', closeResetModal);
+        document.getElementById('btnConfirmReset')?.addEventListener('click', confirmResetDraft);
+        document.getElementById('resetModal')?.addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) closeResetModal();
+        });
+      }
+
+      /* ---------- Init ---------- */
+      loadDraft();
+      syncAllTotals();
+      syncClientEmailLink();
+      setSelectedOption(state.selectedOption);
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
