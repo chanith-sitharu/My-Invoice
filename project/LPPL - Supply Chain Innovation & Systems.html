@@ -61,23 +61,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Inline editable fields: subtle affordance on screen, invisible on print */
-    [data-editable] {
-      outline: none;
-      border-bottom: 1px dashed rgba(29, 78, 216, 0.35);
-      border-radius: 2px;
-      transition: background-color 120ms ease, border-color 120ms ease;
-    }
-
-    [data-editable]:hover {
-      background-color: rgba(29, 78, 216, 0.05);
-      border-bottom-color: var(--accent-cobalt);
-    }
-
-    [data-editable]:focus {
-      background-color: rgba(29, 78, 216, 0.09);
-      border-bottom: 1.5px solid var(--accent-cobalt);
-    }
+    /* Read-only quotation fields */
 
     /* Forced Desktop View for mobile clients */
     body.desktop-view-forced {
@@ -174,11 +158,6 @@
         box-shadow: none !important;
       }
 
-      [data-editable] {
-        border-bottom: none !important;
-        background: transparent !important;
-      }
-
       .option-card,
       .option-block {
         box-shadow: none !important;
@@ -233,14 +212,6 @@
           <span id="desktopViewLabel">Desktop View</span>
         </button>
 
-        <button type="button" id="btnResetDraft" class="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink bg-white hover:bg-slate-50 border border-hairline px-2.5 py-1.5 rounded-lg transition" title="Restore default values">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-            <path d="M3 3v5h5"></path>
-          </svg>
-          <span class="hidden sm:inline">Reset Draft</span>
-        </button>
-
         <button type="button" id="btnConfirmWhatsApp" class="inline-flex items-center gap-1.5 text-xs font-medium text-ink bg-white hover:bg-slate-50 border border-slate-300 px-2.5 py-1.5 rounded-lg transition" title="Confirm selected option via WhatsApp">
           <svg class="w-3.5 h-3.5 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
@@ -288,15 +259,15 @@
           <dl class="mt-3.5 grid grid-cols-2 md:grid-cols-[auto_auto] gap-x-5 gap-y-1.5 text-xs md:justify-end">
             <dt class="text-subtle font-medium">Quotation No.</dt>
             <dd class="font-mono font-semibold text-ink tabular-nums">
-              <span id="fieldQuoteNo" data-editable="quoteNo" contenteditable="true">SP-QT-2026-041</span>
+              <span id="fieldQuoteNo" data-editable="quoteNo">SP-QT-2026-041</span>
             </dd>
             <dt class="text-subtle font-medium">Date</dt>
             <dd class="font-mono text-ink tabular-nums">
-              <span id="fieldDate" data-editable="quoteDate" contenteditable="true">11 December 2026</span>
+              <span id="fieldDate" data-editable="quoteDate">11 December 2026</span>
             </dd>
             <dt class="text-subtle font-medium">Valid Until</dt>
             <dd class="font-mono text-ink tabular-nums">
-              <span id="fieldValidUntil" data-editable="validUntil" contenteditable="true">25 December 2026</span>
+              <span id="fieldValidUntil" data-editable="validUntil">25 December 2026</span>
             </dd>
           </dl>
         </div>
@@ -343,15 +314,15 @@
         <div class="space-y-1.5">
           <div class="text-[10.5px] font-semibold uppercase tracking-widest text-subtle">Prepared For</div>
           <div class="text-sm font-semibold text-ink">
-            <span id="fieldClientName" data-editable="clientName" contenteditable="true">LPPL - Supply Chain Innovation &amp; Systems</span>
+            <span id="fieldClientName" data-editable="clientName">LPPL - Supply Chain Innovation &amp; Systems</span>
           </div>
           <div class="text-muted">
             <span class="text-subtle">Attention:</span>
-            <span id="fieldAttention" data-editable="attention" contenteditable="true">Executive</span>
+            <span id="fieldAttention" data-editable="attention">Executive</span>
           </div>
           <div class="text-muted flex items-center gap-1.5 flex-wrap">
             <span class="text-subtle">Email:</span>
-            <span id="fieldClientEmail" data-editable="clientEmail" contenteditable="true" class="font-mono text-[11.5px] text-ink">hasinduc@efl.global</span>
+            <span id="fieldClientEmail" data-editable="clientEmail" class="font-mono text-[11.5px] text-ink">hasinduc@efl.global</span>
             <a id="linkClientEmail" href="mailto:hasinduc@efl.global" title="Send email to client" class="no-print inline-flex items-center text-cobalt hover:text-blue-800 transition" aria-label="Email client">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="4" width="20" height="16" rx="2"></rect>
@@ -361,18 +332,18 @@
           </div>
           <div class="text-muted">
             <span class="text-subtle">Address:</span>
-            <span id="fieldSiteLocation" data-editable="siteLocation" contenteditable="true">390 Avissawella Rd, Colombo</span>
+            <span id="fieldSiteLocation" data-editable="siteLocation">390 Avissawella Rd, Colombo</span>
           </div>
         </div>
 
         <div class="space-y-1.5 md:border-l md:border-hairline md:pl-6">
           <div class="text-[10.5px] font-semibold uppercase tracking-widest text-subtle">Project Scope</div>
           <div class="text-sm font-semibold text-ink">
-            <span id="fieldProjectTitle" data-editable="projectTitle" contenteditable="true">Warehouse Wireless Network Deployment (3× IP65 Wall-Mounted APs &amp; PoE Switching)</span>
+            <span id="fieldProjectTitle" data-editable="projectTitle">Warehouse Wireless Network Deployment (3× IP65 Wall-Mounted APs &amp; PoE Switching)</span>
           </div>
           <div class="text-muted">
             <span class="text-subtle">Cabling Method:</span>
-            <span id="fieldReference" data-editable="reference" contenteditable="true">305 m Full Copper Cat6 (Direct Wall-Clipped, No PVC Casing, No UPS, No Rack)</span>
+            <span id="fieldReference" data-editable="reference">305 m Full Copper Cat6 (Direct Wall-Clipped, No PVC Casing, No UPS, No Rack)</span>
           </div>
           <div class="text-[11px] text-subtle pt-0.5 no-print">
             Select your preferred turnkey option below and click <strong class="text-ink">Confirm &amp; Email Selected Option</strong> to send your approval directly to <span class="font-mono text-ink">sitharuc@gmail.com</span>.
@@ -559,7 +530,7 @@
         <div class="bg-slate-50 border-t border-hairline px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-ink">Turnkey Package Total (All-Inclusive)</span>
           <span class="font-mono text-base font-bold text-cobalt tabular-nums">
-            <span id="pkgTotal-opt1" data-editable="totalOpt1" data-pkg-total="opt1" contenteditable="true">LKR 263,000.00</span>
+            <span id="pkgTotal-opt1" data-editable="totalOpt1" data-pkg-total="opt1">LKR 263,000.00</span>
           </span>
         </div>
       </section>
@@ -663,7 +634,7 @@
         <div class="bg-slate-50 border-t border-hairline px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-ink">Turnkey Package Total (All-Inclusive)</span>
           <span class="font-mono text-base font-bold text-ink tabular-nums">
-            <span id="pkgTotal-opt2" data-editable="totalOpt2" data-pkg-total="opt2" contenteditable="true">LKR 253,000.00</span>
+            <span id="pkgTotal-opt2" data-editable="totalOpt2" data-pkg-total="opt2">LKR 253,000.00</span>
           </span>
         </div>
       </section>
@@ -767,7 +738,7 @@
         <div class="bg-slate-50 border-t border-hairline px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-ink">Turnkey Package Total (All-Inclusive)</span>
           <span class="font-mono text-base font-bold text-ink tabular-nums">
-            <span id="pkgTotal-opt3" data-editable="totalOpt3" data-pkg-total="opt3" contenteditable="true">LKR 230,000.00</span>
+            <span id="pkgTotal-opt3" data-editable="totalOpt3" data-pkg-total="opt3">LKR 230,000.00</span>
           </span>
         </div>
       </section>
@@ -814,7 +785,7 @@
                 <div>
                   <dt class="text-[10.5px] text-subtle uppercase tracking-wider">Branch</dt>
                   <dd class="font-medium text-ink">
-                    <span id="fieldBankBranch" data-editable="bankBranch" contenteditable="true">Kahawatta</span>
+                    <span id="fieldBankBranch" data-editable="bankBranch">Kahawatta</span>
                   </dd>
                 </div>
                 <div>
@@ -1020,24 +991,6 @@
             Close
           </button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- RESET CONFIRMATION MODAL (No window.confirm) -->
-  <div id="resetModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[1px] p-4" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
-    <div class="bg-white border border-hairline rounded-xl max-w-sm w-full p-5 shadow-lg">
-      <h3 id="resetModalTitle" class="text-sm font-semibold text-ink">Reset Quotation Draft?</h3>
-      <p class="text-xs text-muted mt-1.5 leading-relaxed">
-        This will clear all locally saved inline edits (client details, dates, branch, and package totals) and restore the default values.
-      </p>
-      <div class="mt-4 flex items-center justify-end gap-2">
-        <button type="button" id="btnCancelReset" class="text-xs font-medium text-muted hover:text-ink px-3 py-1.5 rounded-lg border border-hairline bg-white transition">
-          Cancel
-        </button>
-        <button type="button" id="btnConfirmReset" class="text-xs font-semibold text-white bg-ink hover:bg-slate-800 px-3 py-1.5 rounded-lg transition">
-          Restore Defaults
-        </button>
       </div>
     </div>
   </div>
@@ -1273,18 +1226,12 @@
         }
       }
 
-      /* ---------- LocalStorage Persistence ---------- */
+      /* ---------- LocalStorage Persistence (Selected Option Only) ---------- */
       function saveDraft() {
         try {
-          const payload = {
-            selectedOption: state.selectedOption,
-            fields: {}
-          };
-          document.querySelectorAll('[data-editable]').forEach((el) => {
-            const key = el.getAttribute('data-editable');
-            if (key) payload.fields[key] = el.innerText.trim();
-          });
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            selectedOption: state.selectedOption
+          }));
         } catch (err) {
           // Ignore storage errors
         }
@@ -1300,14 +1247,6 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
           const parsed = JSON.parse(raw);
-          if (parsed && parsed.fields) {
-            Object.entries(parsed.fields).forEach(([key, val]) => {
-              const el = document.querySelector(`[data-editable="${key}"]`);
-              if (el && typeof val === 'string' && val.length > 0) {
-                el.innerText = val;
-              }
-            });
-          }
           if (parsed && parsed.selectedOption && OPTION_DATA[parsed.selectedOption]) {
             state.selectedOption = parsed.selectedOption;
           }
@@ -1560,65 +1499,15 @@
         window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
       }
 
-      /* ---------- Reset Draft Modal ---------- */
-      function openResetModal() {
-        const modal = document.getElementById('resetModal');
-        if (modal) {
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
-        }
-      }
-
-      function closeResetModal() {
-        const modal = document.getElementById('resetModal');
-        if (modal) {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-        }
-      }
-
-      function confirmResetDraft() {
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (err) {
-          // ignore
-        }
-        Object.entries(DEFAULTS).forEach(([key, val]) => {
-          const el = document.querySelector(`[data-editable="${key}"]`);
-          if (el) el.innerText = val;
-        });
-        syncAllTotals();
-        syncClientEmailLink();
-        applyViewMode('all');
-        setSelectedOption('opt1');
-        closeResetModal();
-        showToast('Draft restored to default values');
-      }
-
       /* ---------- Event Delegation & Listeners ---------- */
       function bindEvents() {
-        // Inline edits: sync totals, email, approval block & schedule debounced save
+        // Optional note inside Email Dispatch modal
         document.addEventListener('input', (e) => {
           const target = e.target;
           if (!(target instanceof HTMLElement)) return;
 
           if (target.id === 'clientNoteInput') {
             refreshEmailModalContent();
-            return;
-          }
-
-          if (target.hasAttribute('data-pkg-total')) {
-            syncAllTotals();
-          }
-          if (target.id === 'fieldClientEmail') {
-            syncClientEmailLink();
-            syncSelectedIndicators();
-          }
-          if (target.id === 'fieldClientName' || target.id === 'fieldAttention' || target.id === 'fieldSiteLocation') {
-            syncSelectedIndicators();
-          }
-          if (target.hasAttribute('data-editable')) {
-            scheduleSave();
           }
         });
 
@@ -1663,7 +1552,6 @@
           }
           if (e.key === 'Escape') {
             closeEmailModal();
-            closeResetModal();
           }
         });
 
@@ -1701,14 +1589,6 @@
         document.getElementById('btnCloseEmailModalIcon')?.addEventListener('click', closeEmailModal);
         document.getElementById('emailModal')?.addEventListener('click', (e) => {
           if (e.target === e.currentTarget) closeEmailModal();
-        });
-
-        // Reset Modal
-        document.getElementById('btnResetDraft')?.addEventListener('click', openResetModal);
-        document.getElementById('btnCancelReset')?.addEventListener('click', closeResetModal);
-        document.getElementById('btnConfirmReset')?.addEventListener('click', confirmResetDraft);
-        document.getElementById('resetModal')?.addEventListener('click', (e) => {
-          if (e.target === e.currentTarget) closeResetModal();
         });
       }
 
